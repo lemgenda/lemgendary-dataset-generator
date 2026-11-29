@@ -22,6 +22,7 @@ from api.routes.datasets import router as datasets_router
 from api.routes.env import router as env_router
 from api.routes.gates import router as gates_router
 from api.routes.gui import router as gui_router
+from api.routes.gui_registry import router as gui_registry_router
 from api.routes.health import router as health_router
 from api.routes.jobs import router as jobs_router
 from api.routes.jobs import ws_router as jobs_ws_router
@@ -115,6 +116,7 @@ def create_app() -> FastAPI:
     # Public diagnostic and inspection routers
     app_instance.include_router(health_router, prefix="/api")
     app_instance.include_router(gui_router, prefix="/api")
+    app_instance.include_router(gui_registry_router, prefix="/api")
     app_instance.include_router(datasets_router, prefix="/api")
     app_instance.include_router(sources_router, prefix="/api")
     app_instance.include_router(gates_router, prefix="/api")

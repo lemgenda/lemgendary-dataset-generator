@@ -264,6 +264,490 @@
         }
       }
     },
+    "/api/gui/registry/schema": {
+      "get": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "Get Dataset Registry Schema",
+        "description": "Return Pydantic JSON Schemas, taxonomy, label builders, and templates.",
+        "operationId": "get_dataset_registry_schema_api_gui_registry_schema_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Dataset Registry Schema Api Gui Registry Schema Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gui/registry/datasets": {
+      "get": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "List Registry Datasets",
+        "description": "Return ``_registry_metadata`` and raw ``datasets`` entries from ``unified_data.yaml``.",
+        "operationId": "list_registry_datasets_api_gui_registry_datasets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Registry Datasets Api Gui Registry Datasets Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "Create Dataset Entry",
+        "description": "Create a new dataset entry in ``unified_data.yaml`` with ``.bak`` backup.",
+        "operationId": "create_dataset_entry_api_gui_registry_datasets_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatasetMutationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Create Dataset Entry Api Gui Registry Datasets Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gui/registry/datasets/validate": {
+      "post": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "Validate Dataset Entry",
+        "description": "Validate a dataset entry against ``UnifiedData`` without writing to disk.",
+        "operationId": "validate_dataset_entry_api_gui_registry_datasets_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatasetMutationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Validate Dataset Entry Api Gui Registry Datasets Validate Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gui/registry/datasets/{dataset_key}": {
+      "put": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "Update Dataset Entry",
+        "description": "Update an existing dataset entry in ``unified_data.yaml`` preserving comments.",
+        "operationId": "update_dataset_entry_api_gui_registry_datasets__dataset_key__put",
+        "parameters": [
+          {
+            "name": "dataset_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatasetUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Update Dataset Entry Api Gui Registry Datasets  Dataset Key  Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "Delete Dataset Entry",
+        "description": "Delete a dataset entry from ``unified_data.yaml`` (registry-only; disk shards untouched).",
+        "operationId": "delete_dataset_entry_api_gui_registry_datasets__dataset_key__delete",
+        "parameters": [
+          {
+            "name": "dataset_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Delete Dataset Entry Api Gui Registry Datasets  Dataset Key  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gui/registry/probe-sources": {
+      "post": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "Probe Dataset Sources",
+        "description": "Non-destructively verify reachability and auth for dataset source refs.",
+        "operationId": "probe_dataset_sources_api_gui_registry_probe_sources_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProbeSourcesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Probe Dataset Sources Api Gui Registry Probe Sources Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gui/registry/presets": {
+      "get": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "Get Dataset Presets Registry",
+        "description": "Return ``lemgendary-datasets/presets.yaml`` validated structure.",
+        "operationId": "get_dataset_presets_registry_api_gui_registry_presets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Dataset Presets Registry Api Gui Registry Presets Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "Create Dataset Preset",
+        "description": "Create a new dataset preset in ``lemgendary-datasets/presets.yaml``.",
+        "operationId": "create_dataset_preset_api_gui_registry_presets_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresetMutationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Create Dataset Preset Api Gui Registry Presets Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gui/registry/presets/default": {
+      "put": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "Set Default Dataset Preset",
+        "description": "Update ``default_preset`` in ``lemgendary-datasets/presets.yaml``.",
+        "operationId": "set_default_dataset_preset_api_gui_registry_presets_default_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DefaultPresetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Set Default Dataset Preset Api Gui Registry Presets Default Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gui/registry/presets/{preset_name}": {
+      "put": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "Update Dataset Preset",
+        "description": "Update an existing dataset preset in ``lemgendary-datasets/presets.yaml``.",
+        "operationId": "update_dataset_preset_api_gui_registry_presets__preset_name__put",
+        "parameters": [
+          {
+            "name": "preset_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Preset Name"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresetMutationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Update Dataset Preset Api Gui Registry Presets  Preset Name  Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "GUI Registry"
+        ],
+        "summary": "Delete Dataset Preset",
+        "description": "Delete a dataset preset from ``lemgendary-datasets/presets.yaml``.",
+        "operationId": "delete_dataset_preset_api_gui_registry_presets__preset_name__delete",
+        "parameters": [
+          {
+            "name": "preset_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Preset Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Delete Dataset Preset Api Gui Registry Presets  Preset Name  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/datasets": {
       "get": {
         "tags": [
@@ -2116,6 +2600,33 @@
         "title": "DatasetListResponse",
         "description": "A list of compiled datasets with their total count."
       },
+      "DatasetMutationRequest": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 2,
+            "title": "Key"
+          },
+          "entry": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Entry"
+          },
+          "is_new": {
+            "type": "boolean",
+            "title": "Is New",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "entry"
+        ],
+        "title": "DatasetMutationRequest",
+        "description": "Payload for validating or creating a dataset entry."
+      },
       "DatasetSourceInfo": {
         "properties": {
           "name": {
@@ -2208,6 +2719,36 @@
         "type": "object",
         "title": "DatasetTestSuiteRequest",
         "description": "Payload for triggering in-process test discovery sweep."
+      },
+      "DatasetUpdateRequest": {
+        "properties": {
+          "entry": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Entry"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entry"
+        ],
+        "title": "DatasetUpdateRequest",
+        "description": "Payload for updating an existing dataset entry."
+      },
+      "DefaultPresetRequest": {
+        "properties": {
+          "default_preset": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Default Preset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "default_preset"
+        ],
+        "title": "DefaultPresetRequest",
+        "description": "Payload for changing ``default_preset`` in ``presets.yaml``."
       },
       "DegradeJobRequest": {
         "properties": {
@@ -3089,6 +3630,72 @@
         ],
         "title": "PresetListResponse",
         "description": "All compiler presets keyed by name."
+      },
+      "PresetMutationRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "entry": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Entry"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "entry"
+        ],
+        "title": "PresetMutationRequest",
+        "description": "Payload for creating or updating a dataset preset."
+      },
+      "ProbeSourcesRequest": {
+        "properties": {
+          "refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Refs"
+          },
+          "acquisition_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acquisition Mode"
+          },
+          "dataset_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Type"
+          },
+          "knowledge_sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Knowledge Sources"
+          }
+        },
+        "type": "object",
+        "title": "ProbeSourcesRequest",
+        "description": "Payload for non-destructive source reachability probing."
       },
       "QueueItemResponse": {
         "properties": {

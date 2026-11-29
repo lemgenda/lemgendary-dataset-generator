@@ -389,6 +389,14 @@ present file and fails on a stale one.
 
 ### v16.9.112 - SOTA LLM Data Curation, Deduplication & Decontamination Pipeline
 
+- **Registry & Presets GUI Control Plane (`core/yaml_patcher.py`,
+  `core/presets_schema.py`, `services/source_prober.py`,
+  `api/routes/gui_registry.py`)**: Added comment-preserving PyYAML
+  `yaml.compose()` line-span patching, Pydantic v2 `presets.yaml` validation,
+  non-destructive multi-protocol source reachability probing (`kaggle://`,
+  `hf://`, `gh://`, `gdrive://`, `http(s)://`, `local`, `mt5_terminal`), and
+  `/api/gui/registry/*` CRUD endpoints with cross-repo `409 Conflict` delete
+  guards and `tests/test_gui_registry.py`.
 - Added `tools/llm_helper/curation.py` implementing heuristic quality filtering,
   (Shannon entropy + n-gram repetition), MinHash + n-gram cosine deduplication,
   cross-split decontamination, metadata enrichment (`license`, `language`,
