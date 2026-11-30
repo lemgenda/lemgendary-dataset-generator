@@ -90,6 +90,10 @@ present file and fails on a stale one.
   - Added upper-case case-insensitive normalization to `_provenance_label()`.
   - Added provenance rule for `unified_data.yaml`, `unified_models_v2.yaml`, and
     `canonical_capabilities` into Unified Data & Model Registries category.
+- **YAML Indentation Serializer (`core/yaml_patcher.py`)**:
+  - Replaced PyYAML's default `SafeDumper` with `_IndentedSafeDumper` in
+    `_render_entry_lines()` so sequence items under mapping keys serialize with
+    4-space indentation, preserving formatting when modifying manifests.
 - **LLM Metadata Index Parity (`tools/llm_helper/metadata_compiler.py`)**:
   - Ensured `source_doc` persists directly into index entries so future index
     parses preserve exact upstream knowledge document provenance.
