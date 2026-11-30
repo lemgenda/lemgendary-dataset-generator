@@ -82,6 +82,12 @@ present file and fails on a stale one.
 
 ## Changelog
 
+### v16.9.128 - Package Version Synchronization
+
+- **Dependency Manifest Synchronization (`requirements.txt`)**:
+  - Updated pinned package versions in `requirements.txt` to match the
+    canonical environment resolver output.
+
 ### v16.9.127 - Exact LLM Manifold Provenance Counting & Index Parity
 
 - **Upstream Provenance Resolution (`api/manifold_scan.py`)**:
