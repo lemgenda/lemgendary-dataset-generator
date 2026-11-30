@@ -86,7 +86,7 @@ present file and fails on a stale one.
 
 - **Dependency Manifest Synchronization (`requirements.txt`)**:
   - Updated pinned package versions in `requirements.txt` to match the
-    canonical environment resolver output.
+    canonical environment resolver output
 
 ### v16.9.127 - Exact LLM Manifold Provenance Counting & Index Parity
 
