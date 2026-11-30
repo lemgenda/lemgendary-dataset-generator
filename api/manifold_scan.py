@@ -69,6 +69,10 @@ _PROVENANCE_RULES: tuple[tuple[tuple[str, ...], str], ...] = (
         ("PAPER_TRAINING_SUITE", "PAPER_TRAINING_PATHOLOGY"),
         "Training Suite and Training Pathology Documentation",
     ),
+    (
+        ("UNIFIED_DATA", "UNIFIED_MODELS_V2", "CANONICAL_CAPABILITIES"),
+        "Unified Data & Model Registries (unified_data.yaml, unified_models_v2.yaml)",
+    ),
     (_MODEL_FAMILY_MARKERS, "Model-Family Architecture Whitepapers"),
     (("PAPER_FOUNDATION_MODELS_MASTER", "MANUALS_HUB"), "LemGendary AI Documentation Hub"),
 )
@@ -273,8 +277,9 @@ def jsonl_files(manifold_dir: Path) -> list[Path]:
 
 
 def _provenance_label(doc: str) -> str:
+    doc_upper = doc.upper()
     for markers, label in _PROVENANCE_RULES:
-        if any(m in doc for m in markers):
+        if any(m in doc_upper for m in markers):
             return label
     return _DEFAULT_PROVENANCE
 
@@ -373,7 +378,10 @@ def extract_manifold_provenance_counts(manifold_dir: Path) -> dict[str, int]:
             with open(index_file, "r", encoding="utf-8") as f:
                 data = json.load(f)
             counts = _counts_from_index_data(data)
-            if counts:
+            # Only use index.json counts if they aren't just a single blanket entry
+            # naming the manifold itself when JSONL files with real provenance are present.
+            is_blanket = len(counts) == 1 and next(iter(counts.keys())) == manifold_dir.name
+            if counts and not is_blanket:
                 _PROVENANCE_CACHE[cache_key] = (mtime, time.monotonic(), counts)
                 return counts
         except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:

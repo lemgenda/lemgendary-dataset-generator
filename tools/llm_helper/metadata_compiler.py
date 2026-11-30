@@ -92,7 +92,7 @@ def _split_index_entries(
             "id": first_id + idx,
             "name": f"{dataset_name}_{split}_{idx:06d}",
             "record_id": rec.get("id", f"{split}_{idx}"),
-            "source": rec.get("source") or dataset_name,
+            "source": rec.get("source_doc") or rec.get("source") or dataset_name,
             "category": rec.get("category", "default"),
             "task": task,
             "split": split,

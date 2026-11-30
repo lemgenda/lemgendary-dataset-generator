@@ -13,7 +13,7 @@
 
 | Metric | Value |
 | :--- | :--- |
-| **Version** | `v16.9.126-STABLE` |
+| **Version** | `v16.9.127-STABLE` |
 | **Phase** | Senior Developer Audit & S.O.L.I.D. Refactoring Verified |
 | **Next** | Production Modernization & S.O.L.I.D. Complete — Ecosystem Ready |
 | **Verified Manifolds** | 22 production manifolds, 1.4M+ sample stability |
@@ -81,6 +81,18 @@ present file and fails on a stale one.
 ---
 
 ## Changelog
+
+### v16.9.127 - Exact LLM Manifold Provenance Counting & Index Parity
+
+- **Upstream Provenance Resolution (`api/manifold_scan.py`)**:
+  - Bypassed blanket single-entry dataset name matches in `index.json` to fall
+    back to empirical line-level JSONL scanning.
+  - Added upper-case case-insensitive normalization to `_provenance_label()`.
+  - Added provenance rule for `unified_data.yaml`, `unified_models_v2.yaml`, and
+    `canonical_capabilities` into Unified Data & Model Registries category.
+- **LLM Metadata Index Parity (`tools/llm_helper/metadata_compiler.py`)**:
+  - Ensured `source_doc` persists directly into index entries so future index
+    parses preserve exact upstream knowledge document provenance.
 
 ### v16.9.126 - Non-Blocking Sidecar Health, Single-Flight Catalog Cache & Warmup
 
