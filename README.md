@@ -82,6 +82,13 @@ present file and fails on a stale one.
 
 ## Changelog
 
+### v16.9.129 - Package Version Synchronization
+
+- **Dependency Manifest Synchronization (`requirements.txt`)**:
+  - Updated pinned package versions in `requirements.txt` (`boto3`,
+    `botocore`, `docutils`, `litdata`, `opentelemetry-api`, `soupsieve`,
+    `transformers`, `types-tqdm`, `ultralytics`, `ultralytics-platform`).
+
 ### v16.9.128 - Package Version Synchronization
 
 - **Dependency Manifest Synchronization (`requirements.txt`)**:

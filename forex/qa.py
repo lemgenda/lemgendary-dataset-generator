@@ -51,7 +51,7 @@ def resample_ohlcv_utc(
     }
     if "volume" in out.columns:
         agg["volume"] = "sum"
-    resampled = out.resample(rule, label="left", closed="left").agg(agg)
+    resampled = pd.DataFrame(out.resample(rule, label="left", closed="left").agg(agg))
     return resampled.dropna(subset=["open", "high", "low", "close"])
 
 
@@ -91,7 +91,7 @@ def classify_volatility_regime(
     window: int = 20,
 ) -> pd.Series:
     """Classify each bar into ``low_vol``, ``normal_vol``, or ``high_vol`` causally."""
-    log_ret = np.log(close / close.shift(1)).fillna(0.0)
+    log_ret = pd.Series(np.log(close / close.shift(1)), index=close.index).fillna(0.0)
     vol = log_ret.rolling(window=max(2, window), min_periods=2).std().fillna(0.0)
     q33 = vol.expanding(min_periods=2).quantile(0.33).bfill()
     q67 = vol.expanding(min_periods=2).quantile(0.67).bfill()
