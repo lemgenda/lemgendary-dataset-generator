@@ -82,6 +82,12 @@ present file and fails on a stale one.
 
 ## Changelog
 
+### v16.9.130 - 2026-12-04 - Dependency Manifest Synchronization
+
+- **Dependency Manifest Synchronization (`requirements.txt`)**:
+  - Updated pinned package versions in `requirements.txt` (`boto3`,
+    `botocore`, `fastapi`, `httpcore2`, `httpx2`, and related packages).
+
 ### v16.9.129 - Package Version Synchronization
 
 - **Dependency Manifest Synchronization (`requirements.txt`)**:
