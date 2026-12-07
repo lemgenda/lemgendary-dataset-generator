@@ -23,7 +23,13 @@ import yaml
 
 from core.config_schema import load_unified_data
 
+from .canonical_docs_adapter import (
+    load_canonical_docs_source,
+    synthesize_canonical_docs,
+    synthesize_canonical_docs_dpo,
+)
 from .chunker import RecursiveChunker
+from .registry import get_source_adapter, get_synthesizer
 from .curation import (
     CurationStats,
     decontaminate_splits,
@@ -78,9 +84,21 @@ class BaseLLMCompiler:
         folder_name = cfg.get("modernized_folder") or dataset_key
         target_dir = self.workspace_root / "LemGendaryDatasets" / folder_name
         records = custom_records or self._generate_records(dataset_key, cfg)
+        dpo_records = (
+            []
+            if custom_records is not None
+            else self._generate_dpo_records(dataset_key, cfg)
+        )
         splits, curation_meta = self._prepare_splits_and_curation(records, cfg)
         self._require_valid([rec for split in splits for rec in split])
         curation_meta["existing_dir"] = target_dir
+        if dpo_records:
+            curation_meta["dpo_splits"] = _partition_records(
+                dpo_records,
+                float(cfg.get("val_split", 0.20) or 0.20),
+                0.0,
+                seed=int(curation_meta.get("seed", 42)),
+            )[:2]
         with tempfile.TemporaryDirectory(prefix=f".staging_build_{dataset_key}_") as tmp_dir:
             staging_dir = Path(tmp_dir)
             (staging_dir / "data").mkdir(parents=True, exist_ok=True)
@@ -205,7 +223,48 @@ class BaseLLMCompiler:
         if test_recs and test_path:
             res["test_count"] = len(test_recs)
             res["test_path"] = str(test_path)
+
+        if meta.get("dpo_splits"):
+            _write_dpo_outputs(
+                target_dir,
+                cfg.get("dpo_prefix")
+                or (
+                    str(train_path.relative_to(target_dir)).removesuffix("_train.jsonl")
+                    if train_path.name.endswith("_train.jsonl")
+                    else f"data/{dataset_key}"
+                ),
+                meta["dpo_splits"],
+                res,
+            )
         return res
+
+    def _canonical_docs_root(self, cfg: dict[str, Any]) -> Path | None:
+        """Return the canonical docs directory when present in the workspace."""
+        llm_pipe = cfg.get("llm_pipeline") or {}
+        docs_dir = Path(
+            llm_pipe.get("canonical_docs_dir") or (self.workspace_root / "lemgendary-docs")
+        )
+        return docs_dir if docs_dir.is_dir() else None
+
+    def _load_canonical_docs(self, cfg: dict[str, Any]) -> list[Any]:
+        """Ingest canonical docs via registry adapter when available."""
+        docs_dir = self._canonical_docs_root(cfg)
+        if docs_dir is None:
+            return []
+        adapter = get_source_adapter("canonical_docs") or load_canonical_docs_source
+        return list(adapter(str(docs_dir), ingestor=self.ingestor))
+
+    def _generate_dpo_records(self, dataset_key: str, cfg: dict[str, Any]) -> list[dict[str, Any]]:
+        """Synthesize DPO preference pairs from canonical docs when enabled."""
+        if dataset_key not in ("ai_helper_lemgend",) and not (cfg.get("llm_pipeline") or {}).get(
+            "enable_dpo"
+        ):
+            return []
+        docs = self._load_canonical_docs(cfg)
+        if not docs:
+            return []
+        synth_dpo = get_synthesizer("canonical_docs_dpo") or synthesize_canonical_docs_dpo
+        return list(synth_dpo(docs))
 
     def _generate_records(self, dataset_key: str, cfg: dict[str, Any]) -> list[dict[str, Any]]:
         """Run the generator declared in the manifold's ``llm_pipeline`` block."""
@@ -216,12 +275,18 @@ class BaseLLMCompiler:
             "ai_helper_lemgend",
         ):
             raise NotImplementedError(f"No generator module mapped for {dataset_key}")
-        return compile_knowledge_corpus(
+        records = compile_knowledge_corpus(
             knowledge_sources=llm_pipe.get("knowledge_sources", []),
             system_prompt=llm_pipe.get("system_prompt", ""),
             max_samples=llm_pipe.get("max_samples"),
             workspace_root=self.workspace_root,
         )
+        if dataset_key == "ai_helper_lemgend" or llm_pipe.get("include_canonical_docs"):
+            docs = self._load_canonical_docs(cfg)
+            if docs:
+                synth_sft = get_synthesizer("canonical_docs_sft") or synthesize_canonical_docs
+                records.extend(synth_sft(docs))
+        return records
 
     def _require_valid(self, records: list[dict[str, Any]]) -> None:
         """Raise ValueError when the corpus has any ERROR-severity issue."""
@@ -258,6 +323,15 @@ def _remap_output_paths(
     if "test_path" in res:
         ts_file = cfg.get("test_file") or f"data/{dataset_key}_test.jsonl"
         res["test_path"] = str(target_dir / Path(ts_file))
+    if "dpo_train_path" in res:
+        tr_rel = Path(tr_file)
+        dpo_prefix = cfg.get("dpo_prefix") or (
+            tr_rel.as_posix().removesuffix("_train.jsonl")
+            if tr_rel.name.endswith("_train.jsonl")
+            else f"data/{dataset_key}"
+        )
+        res["dpo_train_path"] = str(target_dir / Path(f"{dpo_prefix}_dpo_train.jsonl"))
+        res["dpo_val_path"] = str(target_dir / Path(f"{dpo_prefix}_dpo_val.jsonl"))
 
 
 def _partition_records(
@@ -301,6 +375,24 @@ def _stratified_split(
     """Backward compatible 2-way split wrapper."""
     train_recs, val_recs, _ = _partition_records(records, val_split, 0.0)
     return train_recs, val_recs
+
+
+def _write_dpo_outputs(
+    target_dir: Path,
+    dpo_prefix: str,
+    dpo_splits: tuple[list[dict[str, Any]], list[dict[str, Any]]],
+    res: dict[str, Any],
+) -> None:
+    """Write DPO preference train/val JSONL files and record paths on ``res``."""
+    dpo_train, dpo_val = dpo_splits
+    dpo_train_path = target_dir / Path(f"{dpo_prefix}_dpo_train.jsonl")
+    dpo_val_path = target_dir / Path(f"{dpo_prefix}_dpo_val.jsonl")
+    _write_jsonl(dpo_train_path, dpo_train)
+    _write_jsonl(dpo_val_path, dpo_val)
+    res["dpo_train_count"] = len(dpo_train)
+    res["dpo_val_count"] = len(dpo_val)
+    res["dpo_train_path"] = str(dpo_train_path)
+    res["dpo_val_path"] = str(dpo_val_path)
 
 
 def _write_jsonl(path: Path, records: list[dict[str, Any]]) -> None:

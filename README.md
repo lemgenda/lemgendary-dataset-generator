@@ -84,6 +84,21 @@ present file and fails on a stale one.
 
 ### v16.9.130 - 2026-12-04 - Dependency Manifest Synchronization
 
+- **Hooked Up `canonical_docs` SFT & DPO Synthesizers in Compiler
+  (`tools/llm_helper/base_compiler.py`)**:
+  - Wired `get_source_adapter("canonical_docs")`,
+    `get_synthesizer("canonical_docs_sft")`, and
+    `get_synthesizer("canonical_docs_dpo")` into `BaseLLMCompiler` so compiling
+    `ai_helper_lemgend` extends SFT records and writes stratified
+    `*_dpo_train.jsonl` / `*_dpo_val.jsonl` preference splits.
+- **Export `canonical_docs_adapter` in `tools/llm_helper/__init__.py`**:
+  - Added `canonical_docs_adapter` to `tools/llm_helper/__init__.py` imports
+    and `__all__` so `canonical_docs` and `canonical_docs_sft` register
+    automatically on package import.
+- **Null-Safe Document Metadata
+  (`tools/llm_helper/canonical_docs_adapter.py`)**:
+  - Initialized `doc.metadata = {}` when `None` before assigning `"role"` in
+    `ingest_canonical_docs`, clearing 3 Pyrefly `unsupported-operation` errors.
 - **Dependency Manifest Synchronization (`requirements.txt`)**:
   - Updated pinned package versions in `requirements.txt` (`boto3`,
     `botocore`, `fastapi`, `httpcore2`, `httpx2`, and related packages).
