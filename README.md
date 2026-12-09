@@ -80,9 +80,14 @@ present file and fails on a stale one.
 
 ---
 
+<!-- markdownlint-disable MD024 -->
 ## Changelog
 
-### v16.9.130 - 2026-12-04 - Dependency Manifest Synchronization
+### [v16.9.130] - 2026-12-04
+
+#### Features & Architecture
+
+- **[FEAT] Dependencies: Manifest Synchronization** (`requirements.txt`)
 
 - **Hooked Up `canonical_docs` SFT & DPO Synthesizers in Compiler
   (`tools/llm_helper/base_compiler.py`)**:
@@ -103,20 +108,20 @@ present file and fails on a stale one.
   - Updated pinned package versions in `requirements.txt` (`boto3`,
     `botocore`, `fastapi`, `httpcore2`, `httpx2`, and related packages).
 
-### v16.9.129 - Package Version Synchronization
+### [v16.9.129]
 
 - **Dependency Manifest Synchronization (`requirements.txt`)**:
   - Updated pinned package versions in `requirements.txt` (`boto3`,
     `botocore`, `docutils`, `litdata`, `opentelemetry-api`, `soupsieve`,
     `transformers`, `types-tqdm`, `ultralytics`, `ultralytics-platform`).
 
-### v16.9.128 - Package Version Synchronization
+### [v16.9.128]
 
 - **Dependency Manifest Synchronization (`requirements.txt`)**:
   - Updated pinned package versions in `requirements.txt` to match the
     canonical environment resolver output
 
-### v16.9.127 - Exact LLM Manifold Provenance Counting & Index Parity
+### [v16.9.127]
 
 - **Upstream Provenance Resolution (`api/manifold_scan.py`)**:
   - Bypassed blanket single-entry dataset name matches in `index.json` to fall
@@ -132,7 +137,7 @@ present file and fails on a stale one.
   - Ensured `source_doc` persists directly into index entries so future index
     parses preserve exact upstream knowledge document provenance.
 
-### v16.9.126 - Non-Blocking Sidecar Health, Single-Flight Catalog Cache & Warmup
+### [v16.9.126]
 
 - **Pre-Commit Hook Sync (`.githooks/pre-commit`)**: Updated line-length guard
   hook path to `lemgendary-env-manager/tools/check_line_lengths.py`.
@@ -153,7 +158,7 @@ present file and fails on a stale one.
     scan, and unified JSONL sample counting and provenance extraction into one
     mtime-cached pass.
 
-### v16.9.125 - Package Version Synchronization
+### [v16.9.125]
 
 - Upgraded package(s) for the lemgendary-datasets.
 
@@ -161,14 +166,14 @@ present file and fails on a stale one.
   `regex==2026.11.25`, `ultralytics==8.4.219`, `boto3==1.44.12`, and
   `botocore==1.44.12`.
 
-### v16.9.124 - Package Version Synchronization
+### [v16.9.124]
 
 - Upgraded package(s) for the lemgendary-datasets.
 
 - **Manifest Updates (`requirements.txt`)**: Updated `transformers==5.24.1`
   and `regex==2026.11.24` for upstream dependency parity.
 
-### v16.9.123 - S3 AWS SDK Pinning & OpenCV Metadata Alignment
+### [v16.9.123]
 
 - **Modern AWS SDK Dependency Pins (`requirements.txt`)**: Pinned
   `boto3==1.44.11`, `botocore==1.44.11`, `jmespath==1.1.0`, and `six==1.17.0`
@@ -181,7 +186,7 @@ present file and fails on a stale one.
   (`tests/regression/test_env_and_abi_compatibility.py`)**: Added verification
   guards for modern AWS SDK pins and `ultralytics` metadata satisfaction.
 
-### v16.9.122 - Async Catalog Stats & Provenance Caching
+### [v16.9.122]
 
 - **Async & Threaded Catalog Stats
   (`api/dataset_stats.py`, `api/routes/gui.py`)**:
@@ -194,7 +199,7 @@ present file and fails on a stale one.
 - **Development Origin Allowlist (`api/security.py`)**:
   Added Vite dev server origins (port 5173) to `ALLOWED_ORIGINS`.
 
-### v16.9.120 - Python 3.14.10 Migration & MediaPipe NumPy 2.x Stride Hardening
+### [v16.9.120]
 
 - **Python 3.14.10 LTS Target**: Updated runtime environment,
   `requires-python = ">=3.14,<3.15"`, `.python-version`, and Ruff/Pyright
@@ -207,7 +212,7 @@ present file and fails on a stale one.
   under `tests/regression/test_env_and_abi_compatibility.py` and
   `tests/regression/test_data_pipeline_regression.py`.
 
-### v16.9.121 - Universal LLM Dataset Compiler & Preference Synthesis
+### [v16.9.121]
 
 - **Domain Decoupling & Configurable Taxonomy (`tools/llm_helper/taxonomy.py`,
   `core/config_schema.py`)**: Introduced `TaxonomyEngine` and
@@ -237,7 +242,7 @@ present file and fails on a stale one.
   comprehensive unit tests validating taxonomy, multi-persona evolutions, tool
   calling, DPO pairs, and anchor blending.
 
-### v16.9.120 - Dataset Compiler Audit: GUI Parsing & LLM Rung Routing
+### [v16.9.120]
 
 - Upgraded 14 package(s) for the lemgendary-datasets.
 - **Next Step Subscript Diagnostic (`tools/llm_helper/response_formatter.py`)**:
@@ -286,7 +291,7 @@ present file and fails on a stale one.
   resolves source path from `metadata.source_path` before falling back to
   `source_doc`.
 
-### v16.9.119 - Kaggle Slug Normalization & Control-Character Guard
+### [v16.9.119]
 
 - **Kaggle ID Normalization**: Added `_normalize_kaggle_id()` in
   `tools/llm_helper/metadata_compiler.py` to strip `kaggle://` prefixes so
@@ -295,7 +300,7 @@ present file and fails on a stale one.
   control bytes in `KnowledgeDocument.__post_init__` and added
   `CONTROL_CHAR_PATTERN` enforcement in `QualityValidator.validate_record`.
 
-### v16.9.118 - Prose Distillation Hardening & LLM Recompile Parity
+### [v16.9.118]
 
 - **Safe Sentence & Markdown Reflow (`tools/llm_helper/response_formatter.py`,
   `tools/llm_helper/knowledge_synthesizer.py`)**: Added parenthesis-aware and
@@ -312,7 +317,7 @@ present file and fails on a stale one.
   `TokenValidationConfig(enforce_copilot_structure=True)` on
   `POST /api/llm/validate`.
 
-### v16.9.117 - State-Grounded Copilot LLM Compiler & Sequence Alignment Gate
+### [v16.9.117]
 
 - **State & RAG Grounding (`tools/llm_helper/copilot_grounding.py`,
   `tools/llm_helper/knowledge_synthesizer.py`)**: Grounds >= 60% of
@@ -335,7 +340,7 @@ present file and fails on a stale one.
   covering token estimation, Zustand `[GUI_STATE]` schema, boundary coverage,
   grounding ratios, 3-part structure, and hard token ceilings.
 
-### v16.9.116 - Exact Manifold Upstream Source Provenance Resolution
+### [v16.9.116]
 
 - **Exact Source Count Resolution (`api/manifold_scan.py`)**: Added
   `extract_manifold_provenance_counts()` to inspect `index.json` (WebDataset,
@@ -352,7 +357,7 @@ present file and fails on a stale one.
 - **Unit Test Coverage (`tests/test_api_and_services.py`)**: Added regression
   tests asserting exact per-source sample count extraction and source matching.
 
-### v16.9.115 - Autonomous Knowledge Yield Discovery for LLM Manifolds
+### [v16.9.115]
 
 - **Zero-Cap Density-Adaptive Synthesis**
   (`tools/llm_helper/knowledge_synthesizer.py`,
@@ -367,7 +372,7 @@ present file and fails on a stale one.
   source, and updated `provenance_sources` (`LemGendizedAIHelperLemGend`:
   `2,432` curated samples).
 
-### v16.9.114 - SUITE_PAT Ingestion, Notebook/Doc Audit & CLI Hardening
+### [v16.9.114]
 
 - **CLI Hardening (`cli.py`, `commands/server.py`)**: Added top-level
   `--version` and `-V` flag callback options to the unified `lemgendary` CLI.
@@ -390,7 +395,7 @@ present file and fails on a stale one.
   environment precedence, legacy deprecation logging, and git-askpass credential
   transmission. All 498 ecosystem tests pass with zero diagnostics.
 
-### v16.9.113 - Kaggle Sync Hardening, Manifest Verification & Shard Sidecars
+### [v16.9.113]
 
 - Added `core/sync_manifest.py` (`SyncManifest`, `ManifestFileEntry`,
   `SyncReport`, `compute_sync_manifest`, `verify_sync_manifest`,
@@ -437,7 +442,7 @@ present file and fails on a stale one.
   must update the project's `README.md` changelog, or the commit will fail and
   be blocked.
 
-### v16.9.112 - SOTA LLM Data Curation, Deduplication & Decontamination Pipeline
+### [v16.9.112]
 
 - **Registry & Presets GUI Control Plane (`core/yaml_patcher.py`,
   `core/presets_schema.py`, `services/source_prober.py`,
@@ -461,7 +466,7 @@ present file and fails on a stale one.
   (`api/routes/gui.py`, `api/dataset_stats.py`) so the GUI compiler dropdown
   includes all `unified_data.yaml` entries even when not yet compiled on disk.
 
-### v16.9.111 - Smart Presets, 100% WebP Purity & Blank Image Rejection
+### [v16.9.111]
 
 - Added `forex-timeseries` (Parquet) and `llm-instruction` (JSONL) presets to
   `presets.yaml` and `recommended_preset_for_dataset()` in `core/presets.py`.
@@ -477,7 +482,7 @@ present file and fails on a stale one.
   `core/kaggle_file_download.py`) and 7-Zip extraction progress (`EXTRACTING:`
   in `utils/archive_extract.py`).
 
-### v16.9.110 - Kaggle Upload Sends 8 MiB Chunks
+### [v16.9.110]
 
 - `sync push` streamed the staging zip through kagglehub's
   `tqdm.utils.CallbackIOWrapper`, which urllib3 reads in 16 KB blocks; one
@@ -492,7 +497,7 @@ present file and fails on a stale one.
 - Tests: `tests/test_gcs_upload_chunks.py` (chunk size, callback totals,
   EOF, seeked offset, install on the push path; no network).
 
-### v16.9.109 - `sync push --notes`: Version Notes Say What Changed
+### [v16.9.109]
 
 - `sync push --notes TEXT` adds a short description of the new version to
   the generated version notes (compiler release and sample counts), after
@@ -507,7 +512,7 @@ present file and fails on a stale one.
 - Tests: `tests/test_kaggle_sync_audit.py` (notes text, and the CLI push
   reaching KaggleHub against a fake).
 
-### v16.9.108 - Shards Ship a `shard_offsets.json` Member Offset Index
+### [v16.9.108]
 
 - New `utils/shard_offsets.py`, the single writer and checker of
   `shards/<split>/shard_offsets.json` in the training suite's layout
@@ -553,7 +558,7 @@ present file and fails on a stale one.
   `ShardTableStore` accepts the file, also after an mtime change; skipped
   with the reason when the sibling suite is not importable).
 
-### v16.9.107 - RetinaFace Targets Synced With the Training Suite (Provisional)
+### [v16.9.107]
 
 - `models/models_metadata.yaml` RetinaFace no longer lists the WIDER FACE
   `map_easy` / `map_medium` / `map_hard` targets. It now lists the metrics
@@ -568,7 +573,7 @@ present file and fails on a stale one.
 - Tests: `tests/test_docs.py` (`TestModelTargets`: RetinaFace rows, NME
   direction, no mAP, provisional bullet).
 
-### v16.9.106 - `repair class-labels` Corrects the Stale JSON Task (R4-B2)
+### [v16.9.106]
 
 - ClassificationMaster shards were compiled with `"task": "restoration"` in
   every sample JSON. `repair class-labels` now also sets each labelled
@@ -583,7 +588,7 @@ present file and fails on a stale one.
   `classification`; a stale task alone is rewritten, then unchanged; the
   registry service takes the entry's task).
 
-### v16.9.105 - Pseudo Labels Kept Only When Both GantMan Models Agree (R4-B2)
+### [v16.9.105]
 
 - Owner decision: an NSFW pseudo label is kept only when the Inception V3
   model's top probability is at least 0.8 AND the MobileNet V2 check model
@@ -603,7 +608,7 @@ present file and fails on a stale one.
   missing check row refuses, an agreement flag without a check model is
   invalid).
 
-### v16.9.104 - `sync pull` File by File: Kaggle API Route on a Per-File 404
+### [v16.9.104]
 
 - Kaggle answers HTTP 404 on the per-file download URL
   (`/datasets/download/<owner>/<slug>/<file>`) of
@@ -626,7 +631,7 @@ present file and fails on a stale one.
   API after one 404, a zipped file, a re-run skips, API 429 backoff with
   `--only`, a working URL never calls the API).
 
-### v16.9.103 - `repair class-labels`: ClassificationMaster Classes (R4-B2)
+### [v16.9.103]
 
 - ClassificationMaster shards carried no class: each JSON was
   `{"split": ..., "task": "restoration"}` (the `labels/` folder of the large
@@ -682,7 +687,7 @@ present file and fails on a stale one.
   table with fake models and resume, pool decoder, apply, drop, refusal)
   and a docs regeneration test in `tests/test_docs.py`.
 
-### v16.9.102 - Val Draw Over All Source Files: RetinaFace Splits Like ParseNet
+### [v16.9.102]
 
 - A source with a key layout now draws its val share over all of the
   layout's `photos` file ids, not over the samples a manifold kept
@@ -702,7 +707,7 @@ present file and fails on a stale one.
 - Tests: `tests/test_sample_policy.py` (a manifold missing two files keeps
   the same val set by file id).
 
-### v16.9.101 - `repair face-landmarks`: SFHQ Boxes and Points (R4-B3)
+### [v16.9.101]
 
 - RetinaFace labels came from a face detector run on the aligned SFHQ crops:
   whole-head boxes (median 0.86 x 0.97 of the image) and landmarks on a
@@ -737,7 +742,7 @@ present file and fails on a stale one.
   (`LABELER_FACTORIES`).
 - Tests: `tests/test_source_landmarks.py`.
 
-### v16.9.100 - `repair masks`: ParseNet Gets Its SFHQ Class Masks (R4-B1)
+### [v16.9.100]
 
 - ParseNet was compiled from the image files of SFHQ parts 1-4 only: no
   sample had a mask, half the samples were the face-parsing maps of
@@ -775,7 +780,7 @@ present file and fails on a stale one.
   rewriters).
 - Tests: `tests/test_source_masks.py`.
 
-### v16.9.99 - `repair pack-loose`: YOLOv8n Moves to WebDataset (R4-J1)
+### [v16.9.99]
 
 - `repair pack-loose` (dry run unless `--apply`;
   `services/loose_pack_service.py`) packs a loose `images/<split>` +
@@ -793,7 +798,7 @@ present file and fails on a stale one.
   webdataset), so the compiler and the modernize queue pack it as shards.
 - Tests: `tests/test_loose_pack.py`.
 
-### v16.9.98 - JSON Is the Only Shard Label Format (R4-J1)
+### [v16.9.98]
 
 - Owner decision: inside WebDataset shards a label is `<key>.json` only.
   `utils/label_json.py` is the schema SSOT (see "Shard Label Format"):
@@ -825,7 +830,7 @@ present file and fails on a stale one.
 - Tests: `tests/test_json_labels.py`; JSON-only expectations in the format,
   loose-convert and label tests.
 
-### v16.9.97 - Face Detection Sample Policy and Landmark Val (R4-B6)
+### [v16.9.97]
 
 - RetinaFace was compiled by scanning every image folder of SFHQ parts 1-4,
   so half its samples were face-parsing maps from `segmentations/` and 3,030
@@ -856,7 +861,7 @@ present file and fails on a stale one.
   `read_sidecars` (`tools/repair/label_restore.py`) is public.
 - Tests: `tests/test_sample_policy.py`.
 
-### v16.9.96 - `sync pull`: Root Fallback, Per-File Mode & `--only` (R4-B7)
+### [v16.9.96]
 
 - A missing datasets root (`LemGendaryDatasets/`) crashed `sync pull` in
   `shutil.disk_usage`. Free space is now measured at the nearest existing
@@ -882,7 +887,7 @@ present file and fails on a stale one.
 - Tests with fake HTTP and a fake Kaggle API
   (`tests/test_sync_partial_download.py`).
 
-### v16.9.95 - New Kaggle Datasets Start Private (R4-B5)
+### [v16.9.95]
 
 - `ensure_kaggle_dataset_exists` (`core/sync_remote.py`) created a missing
   dataset as a public CC0 placeholder, so a new slug was public under the
@@ -900,7 +905,7 @@ present file and fails on a stale one.
   never public, carries the registry license, an existing dataset is not
   re-created, and the metadata settings carry the stated visibility.
 
-### v16.9.94 - Dataset Card Lineage Without Estimated Counts (R4-B4)
+### [v16.9.94]
 
 - The generated Kaggle README no longer splits the train/val totals evenly
   between the sources (e.g. CodeFormer printed 9,895 / 1,105 for each of
@@ -929,7 +934,7 @@ present file and fails on a stale one.
   `wrap_bullet`/`wrap_paragraph`; `StandardReadmeFields.table_text` became
   `composition_text`.
 
-### v16.9.93 - Labels-Only Repair From a Loose labels/ Folder
+### [v16.9.93]
 
 - `python cli.py repair labels --manifold PATH | --model KEY --labels DIR
   [--strategy NAME] [--classes FILE] [--apply]` (new,
@@ -966,7 +971,7 @@ present file and fails on a stale one.
   `tools/repair/metadata_fix.py` exports `replace_file`, shared by both
   repairs.
 
-### v16.9.92 - Kaggle Dataset Pull and Push Fixes (Kaggle Audit)
+### [v16.9.92]
 
 - Credentials (`core/kaggle_credentials.py`, new): one module knows the token
   kinds of the installed client (kaggle 2.2.5, kagglesdk). A `KGAT_` access
@@ -1022,14 +1027,14 @@ present file and fails on a stale one.
 - `tests/test_kaggle_sync_audit.py`: credentials, paging, exact archive,
   fake push with version notes, citations and published metadata.
 
-### v16.9.91 - Validator Compliance for the Source-Manifold Lookup
+### [v16.9.91]
 
 - `core/source_manifolds.py`, `tests/test_label_json.py`: no literal Kaggle
   owner; the test builds the source handle from `default_owner()`
   (ecosystem file).
 - `unified_data.yaml`: LF line endings in the working copy again.
 
-### v16.9.90 - Quick Compile Takes a Shard Extension
+### [v16.9.90]
 
 - `QuickCompileRequest` (`POST /api/gui/quick-compile`) gains `shard_ext`
   (WebDataset shard file extension without dot), forwarded to the compile
@@ -1040,7 +1045,7 @@ present file and fails on a stale one.
 - `tests/test_service_invocations.py`: the extension reaches the compile
   parser.
 
-### v16.9.89 - Config Validation Open to the GUI
+### [v16.9.89]
 
 - `POST /api/config/validate` no longer needs the compiler API token, which
   the AI Studio GUI does not hold (R2-G4). It is read-only and returns only
@@ -1054,7 +1059,7 @@ present file and fails on a stale one.
 - `tests/test_security.py`: GUI header admits, missing header or foreign
   origin refused, full config still needs the token.
 
-### v16.9.88 - RetinaFace Landmarks From the Kaggle Source; ParseNet Mask Guard
+### [v16.9.88]
 
 - Owner-named sources inspected (R2-D3): both Kaggle datasets are loose
   (pre-WebDataset) manifolds of SFHQ parts 1-4, 853,546 samples each.
@@ -1092,7 +1097,7 @@ present file and fails on a stale one.
   reads the same 15-value target from both; every ParseNet sample is
   rejected.
 
-### v16.9.87 - Forex Timestamps Are Seconds
+### [v16.9.87]
 
 - The forex `timestamp` column is whole Unix epoch seconds (UTC), as the
   owner confirmed and as the MT5 pipeline already wrote. The column
@@ -1112,7 +1117,7 @@ present file and fails on a stale one.
   seconds before they are written.
 - `tests/test_forex_timestamps.py` (new).
 
-### v16.9.86 - Repair Converts Leftover PNG/JPEG Members to WebP
+### [v16.9.86]
 
 - `repair` also re-encodes PNG/JPEG members left in WebDataset shards
   (known: MultitaskRestorationPro `shard-00045` with one `.png` /
@@ -1131,7 +1136,7 @@ present file and fails on a stale one.
 - `tests/test_repair_webp.py` (new): synthetic shards; a second run finds
   nothing to do.
 
-### v16.9.85 - Repair Keeps No Originals
+### [v16.9.85]
 
 - `repair ... --apply` no longer keeps copies of the originals (owner
   decision): there is no `.repair_backup` folder any more. Each rewritten
@@ -1145,13 +1150,13 @@ present file and fails on a stale one.
 - `tests/test_repair_service.py`: repairs leave no backup folder and no
   temporary file.
 
-### v16.9.84 - Validator Compliance
+### [v16.9.84]
 
 - `tests/test_repair_service.py`: the staging-path fixture is built from
   the test's temp folder rather than a literal absolute path.
 - README: the v16.9.76 changelog heading fits 80 columns.
 
-### v16.9.83 - Shard Pair Completeness
+### [v16.9.83]
 
 - `utils/shard_audit.py`: post-write shard verification also checks pair
   completeness. When any sample in a shard set has a `.target.*` member,
@@ -1159,7 +1164,7 @@ present file and fails on a stale one.
   target fail the converters' verification (audit 2.2.1).
 - `tests/test_shard_verification.py`: unpaired-sample test.
 
-### v16.9.82 - Download and Extraction Safety
+### [v16.9.82]
 
 - `core/sync_download.py`: a downloaded zip is streamed into new
   WebDataset shards only when it is a legacy loose-image archive. A zip
@@ -1177,7 +1182,7 @@ present file and fails on a stale one.
 - `utils/naming.py`: `MANIFOLD_PREFIX`.
 - `tests/test_sync_safety.py`.
 
-### v16.9.81 - Manifold Repair CLI, LLM Metadata Path
+### [v16.9.81]
 
 - `python cli.py repair manifold --manifold PATH | --model KEY [--apply]` and
   `python cli.py repair all [--root DIR] [--apply]` (new, `commands/repair.py`,
@@ -1203,7 +1208,7 @@ present file and fails on a stale one.
   recorded `path`.
 - Tests: `tests/test_repair_service.py`, `tests/test_llm_metadata_paths.py`.
 
-### v16.9.80 - Audit Gates and Shard Verification
+### [v16.9.80]
 
 - `core/sample_audit.py` (new): the compile path runs every audit gate
   that existed but was never called. File headers (magic bytes) are
@@ -1225,7 +1230,7 @@ present file and fails on a stale one.
 - Tests: `tests/test_sample_audit.py`, `tests/test_shard_verification.py`,
   shared `tests/tar_fixtures.py`.
 
-### v16.9.79 - Paired Targets, Label Geometry, Split Shards
+### [v16.9.79]
 
 - `core/sample_processor.py`: restoration, super-resolution and
   segmentation samples without a real target are rejected before anything
@@ -1242,7 +1247,7 @@ present file and fails on a stale one.
 - `tests/test_sample_targets_annotations.py` and a split test in
   `tests/test_formats.py`.
 
-### v16.9.78 - Safe Worker Init, Graceful Interrupt, Full Dedup
+### [v16.9.78]
 
 - `core/compiler_worker.py`, `core/compile_setup.py`: the shared worker
   state is initialised once per process under a lock; the thread pool no
@@ -1261,7 +1266,7 @@ present file and fails on a stale one.
   resume and near-duplicate tests; the first-dot sample key rule of
   `_stem_lower` is pinned by a regression test.
 
-### v16.9.77 - MDS Transcode Keeps Every Metadata Column
+### [v16.9.77]
 
 - `tools/modernize/mds_transcode.py`: every non-image MDS column (class,
   class_id, category, nima_scores, bbox, keypoints, source and so on) is
@@ -1274,7 +1279,7 @@ present file and fails on a stale one.
   ignored (audit 2.2.1).
 - `tests/test_mds_transcode.py`: synthetic zstd MDS shard fixture.
 
-### v16.9.76 - Masks, Labels, Corrupt Images, Contiguous Groups
+### [v16.9.76]
 
 - New `utils/image_payload.py`: the single place that turns raw bytes into
   shard payloads. Zero-byte or undecodable images raise `CorruptImageError`
@@ -1299,7 +1304,7 @@ present file and fails on a stale one.
 - `tests/test_sample_members.py`: covers masks, labels, contiguity, corrupt
   rejection and the purge barrier.
 
-### v16.9.75 - No Swallowed Errors in Hub Script, MT5 Vault and JSONL Ingest
+### [v16.9.75]
 
 - `lemgendary_datasets_hub.ps1`: the three `Get-ChildItem` probes no longer
   pass `-ErrorAction SilentlyContinue`; a `Test-Path` guard handles a missing
@@ -1310,7 +1315,7 @@ present file and fails on a stale one.
   with their line number before being skipped.
 - `tests/test_error_reporting.py`: covers both logged recovery paths.
 
-### v16.9.74 - Authoritative SSOT Credential Precedence in Sync Auth
+### [v16.9.74]
 
 - `core/sync_auth.py`: Updated `_apply_token_file()` to authoritatively
   overwrite environment variables (`KAGGLE_API_TOKEN`, `KAGGLE_KEY`,
@@ -1318,14 +1323,14 @@ present file and fails on a stale one.
   preventing stale system or process environment tokens from blocking KaggleHub
   uploads.
 
-### v16.9.73 - Kaggle Reference Specification for AIHelperLemGend
+### [v16.9.73]
 
 - `unified_data.yaml`: Registered `kaggle_ref:
   kaggle://lemtreursi/lemgendizedaihelperlemgend`
   for the `ai_helper_lemgend` instruction tuning manifold, surfacing the "Audit
   Notebooks" button in the Desktop GUI.
 
-### v16.9.72 - PyTorch 2.15.0+cu134 Toolchain Upgrade & Ecosystem Alignment
+### [v16.9.72]
 
 - Upgraded deep learning toolchain to PyTorch 2.15.0+cu134 and TorchVision
   0.29.2+cu134 with CUDA 13.4 hardware acceleration.
@@ -1333,7 +1338,7 @@ present file and fails on a stale one.
   manifest (`requirements-datasets.txt`).
 - Synchronized `core.cli_args.__version__`, `openapi.json`, and API contracts.
 
-### v16.9.71 - AIHelper LLM Pipeline Pydantic Validation & Knowledge Ingest
+### [v16.9.71]
 
 - `tools/llm_helper/base_compiler.py`: integrated canonical
   `load_unified_data()`
@@ -1362,7 +1367,7 @@ present file and fails on a stale one.
 - `tests/test_llm_regression.py`: added regression verification for bit-level
   dual build reproducibility and category stratification.
 
-### v16.9.70 - Authoritative .secrets.yaml SSOT & Credential Hardening
+### [v16.9.70]
 
 - `core/secrets.py`: Added centralized secrets loader resolving credentials
   from the workspace root `.secrets.yaml` as Single Source of Truth.
@@ -1375,7 +1380,7 @@ present file and fails on a stale one.
 - Cleaned up obsolete local `.kaggle_token`, `.huggingface_token`, and
   `.mt5_credentials` files.
 
-### v16.9.69 - 80-Column Markdown, Yamllint & D-12 Task Confirmation
+### [v16.9.69]
 
 - `task_taxonomy.json` & `unified_data.yaml`: added `"forex"` and `"ai_helper"`
   task IDs to `task_taxonomy.json` and confirmed all four pending dataset tasks
@@ -1389,7 +1394,7 @@ present file and fails on a stale one.
   with `_IndentedDumper` (2-space sequence indentation), 100-column line wrap,
   and LF line endings so generated manifolds pass `lem-env validate`.
 
-### v16.9.68 - Run All Path Containment and MDS Writer Tests on Windows
+### [v16.9.68]
 
 - `tests/test_llm_validate_paths.py`:
   `test_symlink_escaping_the_root_is_refused` falls back to creating a
@@ -1401,13 +1406,13 @@ present file and fails on a stale one.
   not installed, exercising `MDSWriter` relative-path routing and idempotent
   directory re-opening without skipping.
 
-### v16.9.67 - Require Local kaggle.json in Start-Acquisition
+### [v16.9.67]
 
 - `lemgendary_datasets_hub.ps1` (`Start-Acquisition`): removed the hardcoded
   Kaggle username and API key write and replaced it with a verification check
   that `kaggle.json` exists in `$env:KAGGLE_CONFIG_DIR` or `$HOME\.kaggle`.
 
-### v16.9.66 - Pyright Clean Again
+### [v16.9.66]
 
 Pyright had drifted to 34 errors and 21 warnings; it reports 0 of each again,
 fixed at the source with no suppressions or config changes.
@@ -1428,20 +1433,20 @@ fixed at the source with no suppressions or config changes.
 - Tests build models with their real types: a duck-typed WebDataset policy,
   narrowed optional `llm_pipeline`, route `methods` and CORS allow-lists.
 
-### v16.9.65 - Test Reads the Port From the Fixture
+### [v16.9.65]
 
 - `tests/test_ecosystem.py`: the wrongly typed port test stringifies the
   fixture's own port instead of writing one out, which the env-manager's
   tightened `ecosystem_ssot` port rule now flags.
 
-### v16.9.64 - No Drive-Letter Path Examples
+### [v16.9.64]
 
 - The absolute-path gate flagged five example Windows paths written out in
   comments and docs (`formats/mds.py`, `utils/container_stream.py`, two older
   README changelog entries, `REVIEW_REPORT.md`). They now say "drive-letter
   path" instead of spelling one out.
 
-### v16.9.63 - Registry YAML Passes yamllint
+### [v16.9.63]
 
 - `core/unified_registry.py`: new entries are rendered with an indented
   sequence dumper (list items one level below their key, as yamllint's
@@ -1454,7 +1459,7 @@ fixed at the source with no suppressions or config changes.
 - New `.gitattributes` keeps `*.yaml` / `*.yml` LF on checkout, so
   `core.autocrlf` no longer gives yamllint `new-lines` errors.
 
-### v16.9.62 - Hub Script Passes PSScriptAnalyzer
+### [v16.9.62]
 
 - `lemgendary_datasets_hub.ps1` had 162 PSScriptAnalyzer warnings (the
   env-manager gate did not run before env-manager v16.9.53). All are fixed at
@@ -1471,7 +1476,7 @@ fixed at the source with no suppressions or config changes.
     `ShouldProcess`.
   - Comment rules use ASCII dashes (plain ASCII file, no BOM needed).
 
-### v16.9.61 - Task Taxonomy File and Explicit Registry Tasks
+### [v16.9.61]
 
 - **`task_taxonomy.json` (new, schema `task_taxonomy.schema.json`)**: the
   single source of task ids, the split folder each task adds (`layout_dir`),
@@ -1502,13 +1507,13 @@ fixed at the source with no suppressions or config changes.
 - **README**: three code-block lines over 80 columns shortened
   (markdownlint clean).
 
-### v16.9.60 - Kaggle Owner Read from the Ecosystem File
+### [v16.9.60]
 
 - Tests, `core/docs/context.py` and the hub script build Kaggle owner values
   from
   `core/ecosystem.py` instead of literals (clears 31 `ecosystem_ssot` findings).
 
-### v16.9.59 - Shared Ecosystem File for Port, Kaggle Owner and lem-env
+### [v16.9.59]
 
 - **`core/ecosystem.py` (new)**: cached loader for the shared
   `lemgendary-env-manager/ecosystem/ecosystem.json`. Lookup order:
@@ -1537,7 +1542,7 @@ fixed at the source with no suppressions or config changes.
 - **README**: four lines over 80 columns rewrapped (whitepaper link as a
   reference link).
 
-### v16.9.58 - Remove Arbitrary-Command Job Endpoint
+### [v16.9.58]
 
 - **`POST /jobs/generic` removed**: it ran any command list it was given and
   had no caller in the API, CLI, GUI or hub. `api.jobs.job_command` and
@@ -1549,7 +1554,7 @@ fixed at the source with no suppressions or config changes.
 - **Absolute-path gate**: `REVIEW_REPORT.md` no longer spells out a drive
   letter path; this repository has none left.
 
-### v16.9.57 - API Jobs Run Service Entry Points
+### [v16.9.57]
 
 - **One Service Layer for CLI and API**: API jobs no longer start
   `core.manifold_compile`, `tools.generate_degrade`, `cli.py llm compile`,
@@ -1581,7 +1586,7 @@ fixed at the source with no suppressions or config changes.
   instead of importing them, so they no longer fail where scikit-learn or
   torch is missing.
 
-### v16.9.56 - Review Report Remediation Status
+### [v16.9.56]
 
 - **`REVIEW_REPORT.md`** gains a "Remediation Status" section: every
   Medium and Low finding (D-08 to D-20) with the commit that fixed it, the
@@ -1589,7 +1594,7 @@ fixed at the source with no suppressions or config changes.
   (port, project inventories, model and dataset lists, pipeline steps,
   Kaggle owner) left for step L7.
 
-### v16.9.55 - Review Findings D-08 to D-20 Closed
+### [v16.9.55]
 
 - **D-08 Compile Options Forwarded**: API compile jobs build their argv with
   the same option table as the CLI (`services.compiler_service`), so
@@ -1625,7 +1630,7 @@ fixed at the source with no suppressions or config changes.
   of 500; mojibake section comment fixed.
 - `openapi.json` regenerated. Tests: `tests/test_review_findings.py`.
 
-### v16.9.54 - Pylint Clean: No Too-Few-Public-Methods, No Duplicate Code
+### [v16.9.54]
 
 - **Pylint 0 Findings** (was 33 `too-few-public-methods` and 1
   `duplicate-code`), still with no disabled checks.
@@ -1656,7 +1661,7 @@ fixed at the source with no suppressions or config changes.
   fields; `openapi.json` is unchanged.
 - Tests: `tests/test_strategy_contracts.py`.
 
-### v16.9.53 - Ruff Clean
+### [v16.9.53]
 
 - **Ruff 259 to 0**, with no rules ignored and no configuration added:
   imports sorted, PEP 585/604 annotations (`list[str]`, `X | None`),
@@ -1677,7 +1682,7 @@ fixed at the source with no suppressions or config changes.
   CUDA capability checks look the private names up from one module constant
   each. `logger.exception` no longer repeats the exception text.
 
-### v16.9.52 - Seven Compiler Bugs Fixed; One Version String
+### [v16.9.52]
 
 - **Compile CLI Configured**: `python -m core.manifold_compile` and
   `CompilerService` never installed their parsed arguments, so the workers
@@ -1711,7 +1716,7 @@ fixed at the source with no suppressions or config changes.
   `tests/test_version_sync.py` keeps the three in step.
 - Regression tests: `tests/test_known_bug_regressions.py`.
 
-### v16.9.51 - Pylint `too-many-*` Checks Re-enabled
+### [v16.9.51]
 
 - **No Disabled Checks in `.pylintrc`**: the `disable=` list (the eight
   `too-many-*` checks) is gone. After the module splits in v16.9.40 to
@@ -1724,7 +1729,7 @@ fixed at the source with no suppressions or config changes.
   which still contained the `tools.manifold_reduce` module name. The test
   runs only when torch is installed.
 
-### v16.9.50 - `core/manifold_compile.py` Split; Compile Task Payload Objects
+### [v16.9.50]
 
 - **`manifold_compile` Split** (1267 lines to 248):
   `core/manifold_compile.py` keeps the entry point and the per-manifold flow.
@@ -1748,7 +1753,7 @@ fixed at the source with no suppressions or config changes.
   trees and registries. The unused virtual-parquet sample count is no longer
   computed.
 
-### v16.9.49 - Modernization Queue and Manifold Modernizer Split
+### [v16.9.49]
 
 - **Modernization Split**: `tools/modernization_queue.py` (1348 lines to
   214) and `tools/modernize_manifold.py` (837 lines to 160) are now thin
@@ -1767,7 +1772,7 @@ fixed at the source with no suppressions or config changes.
   duplicate-code findings involving them from 14 to 1.
 - `tests/test_modernize_reduce.py` patches `tools.modernize.queue_runner`.
 
-### v16.9.48 - LLM Helper and Tool Script Complexity Cleanup
+### [v16.9.48]
 
 - **Smaller LLM Helper Functions**: the compiler, synthesizer, ingestor,
   chunker, validator and metadata writer in `tools/llm_helper/` are split
@@ -1786,7 +1791,7 @@ fixed at the source with no suppressions or config changes.
   `tests/llm_records.py`, which removed the duplicate-code findings between
   the test modules.
 
-### v16.9.47 - Docs Context Split; Shared Generator Helpers
+### [v16.9.47]
 
 - **Docs Context Split**: `ManifoldContext` now groups its 29 fields into
   identity, profile, listing, lineage, inventory and spec records
@@ -1804,7 +1809,7 @@ fixed at the source with no suppressions or config changes.
   documents are byte-identical to the previous version (1218 files over
   about 50 manifolds).
 
-### v16.9.46 - Reduce and Degrade Tools Split; Service Option Objects
+### [v16.9.46]
 
 - **Reduce and Degrade Tools Split** (`manifold_reduce.py` 650 lines to 265,
   `generate_degrade.py` 413 to 373): discovery and prompts moved to
@@ -1824,7 +1829,7 @@ fixed at the source with no suppressions or config changes.
 - **Unchanged Behaviour**: old and new outputs match on sample manifolds
   (exit codes, stdout, file trees, images, labels and registry rows).
 
-### v16.9.45 - Zip Streamer and Archive Utilities Split
+### [v16.9.45]
 
 - **Zip Streamer Split Into Focused Modules**
   (`tools/stream_zip_to_container.py`, 714 lines to 114): the module keeps
@@ -1846,7 +1851,7 @@ fixed at the source with no suppressions or config changes.
   arguments. The `too-many-*` findings in these files went from 24 to 0 and
   duplicate-code findings from 9 to 1.
 
-### v16.9.44 - `forex/pipeline.py` Split Into Focused Modules
+### [v16.9.44]
 
 - **`forex/pipeline.py` Is Now a Facade** (911 lines to 81): every public
   name stays importable from `forex.pipeline`.
@@ -1871,7 +1876,7 @@ fixed at the source with no suppressions or config changes.
   previous version on synthetic data (153 checks). The `too-many-*` findings
   in `forex/` went from 24 to 0.
 
-### v16.9.43 - `core/common_sync.py` Split Into Sync Modules
+### [v16.9.43]
 
 - **`core/common_sync.py` Is Now a Facade** (1325 lines to 67): the Kaggle
   sync core lives in `core/sync_auth.py` (credentials, handle helpers, large
@@ -1888,7 +1893,7 @@ fixed at the source with no suppressions or config changes.
   are unchanged. The `too-many-*` findings in these files went from 35 to 0.
 - `tests/test_kaggle_extraction.py` patches `core.sync_tracking`.
 
-### v16.9.42 - Desktop GUI Routes Split; Job Runner Cleanup
+### [v16.9.42]
 
 - **Desktop GUI Routes Split**: `api/routes/gui.py` (767 lines to 245) now
   holds only thin route handlers. Folder scanning moved to
@@ -1905,7 +1910,7 @@ fixed at the source with no suppressions or config changes.
 - The moved stats and compile helpers log under the child loggers
   `lemgendary.api.routes.gui.stats` and `.gui.compile`.
 
-### v16.9.41 - Typed CLI Option Groups; `commands/` Path Fix
+### [v16.9.41]
 
 - **Typed CLI Option Groups**: commands with many options (`compile`,
   `transcode`, `label`, `prompt`, `mask`, `degrade`, `format write/migrate`,
@@ -1924,7 +1929,7 @@ fixed at the source with no suppressions or config changes.
   `commands.common.PROJECT_ROOT` (the project folder), as in the old
   `cli.py`.
 
-### v16.9.40 - Converter, Generator and Degrade Complexity Cleanup
+### [v16.9.40]
 
 - **No `too-many-*` Findings Left in Small Modules**: the parquet, xml and
   yolo converters, the haze filter, the profile parser, the directory sample
@@ -1942,14 +1947,14 @@ fixed at the source with no suppressions or config changes.
   `tests/test_api_and_services.py` builds the scope, receiver and response
   collector through small helpers instead of 19 locals.
 
-### v16.9.39 - Markdownlint Config Tracked in the Repo
+### [v16.9.39]
 
 - **`.markdownlint.json` Is Committed**: ROBOTS.md requires every Markdown
   document to pass `markdownlint`, so the rule set is part of the project,
   not local tooling. The file was removed from `.gitignore` and is now
   tracked. It is identical to the one in `lemgendary-docs`.
 
-### v16.9.38 - `cli.py` Split Into One Typer Module per Command Group
+### [v16.9.38]
 
 - **`cli.py` Only Assembles the App** (1280 lines to 67): every command group
   lives in its own module of the new `commands/` package, which defines the
@@ -1971,7 +1976,7 @@ fixed at the source with no suppressions or config changes.
 - `tests/test_llm_jobs.py` patches the sidecar probe, token and poll interval
   in `commands.llm` and `commands.common`, where they now live.
 
-### v16.9.37 - `core/compiler_core.py` Split Into Three Modules
+### [v16.9.37]
 
 - **`core/compiler_core.py` Is Now a Facade** (1392 lines to 158): it
   re-exports the same 71 names in `__all__`, so `core.manifold_compile`,
@@ -2003,7 +2008,7 @@ fixed at the source with no suppressions or config changes.
 - PIL's truncated-image and pixel-limit settings now live in
   `core/compiler_worker.py`, which every worker process imports.
 
-### v16.9.36 - Markdown Wrapped to 80 Columns, markdownlint Clean
+### [v16.9.36]
 
 - **Linted With the Documentation Hub Rules**: with the hub's
   `.markdownlint.json` (`default: true`, `MD013` at 80 columns; the file stays
@@ -2021,7 +2026,7 @@ fixed at the source with no suppressions or config changes.
   reference are listed in each manifold's specification section, where they
   can wrap. The committed `manifolds.md` was converted to the same layout.
 
-### v16.9.35 - Lines Wrapped to 100 Characters, `line-too-long` Re-Enabled
+### [v16.9.35]
 
 - **`.pylintrc` Disables One Fewer Check**: `line-too-long` is enabled again at
   pylint's default limit of 100 characters. Only the `too-many-*` size checks
@@ -2041,7 +2046,7 @@ fixed at the source with no suppressions or config changes.
 - **OpenAPI Contract Regenerated**: two shortened route docstrings in
   `api/routes/kaggle.py` changed their operation descriptions in `openapi.json`.
 
-### v16.9.34 - Every Module, Class and Function Documented
+### [v16.9.34]
 
 *Full release title: Every Module, Class and Function Documented, Docstring
 Checks Re-Enabled.*
@@ -2060,7 +2065,7 @@ Checks Re-Enabled.*
 - The stub methods of the `Writer` and `Generator` protocols now hold only their
   docstring instead of `...`.
 
-### v16.9.33 - One Loader per Heavy Dependency
+### [v16.9.33]
 
 *Full release title: One Loader per Heavy Dependency, `import-outside-toplevel`
 Re-Enabled.*
@@ -2099,7 +2104,7 @@ Re-Enabled.*
   `sources/kaggle.py` cannot shadow the PyPI package. `sources/hf.py` lost its
   fallback to the deleted `archive_manager` module.
 
-### v16.9.32 - Standard-Library Imports Moved to Module Level
+### [v16.9.32]
 
 - **`import-outside-toplevel` Findings Down From 154 to 134**: 20 function-level
   imports of standard-library modules (`re`, `json`, `signal`, `socket`, `gc`,
@@ -2113,7 +2118,7 @@ Re-Enabled.*
   dependencies and internal modules, are moved behind one loader function per
   dependency.
 
-### v16.9.31 - Scripts Run as Modules, Import-Position Checks Re-Enabled
+### [v16.9.31]
 
 *Full release title: Scripts Run as Modules, `sys.path` Edits Removed,
 Import-Position Checks Re-Enabled.*
@@ -2153,7 +2158,7 @@ Import-Position Checks Re-Enabled.*
   `tools/modernize_manifold.py` was removed, along with seven imports that were
   only needed for the removed `sys.path` lines.
 
-### v16.9.30 - Module Globals Replaced by State Objects
+### [v16.9.30]
 
 *Full release title: Module Globals Replaced by State Objects, `invalid-name`
 and `global-statement` Re-Enabled.*
@@ -2183,7 +2188,7 @@ and `global-statement` Re-Enabled.*
   packaging, previously copied in `tools/modernization_queue.py` and
   `tools/stream_zip_to_container.py`, is now `formats.mds.LOOSE_MDS_COLUMNS`.
 
-### v16.9.29 - 30 Pylint Checks Re-Enabled, Their Findings Fixed at the Source
+### [v16.9.29]
 
 - **`.pylintrc` Disables 30 Fewer Checks (review: ROBOTS.md "Configuration-based
   suppression")**:
@@ -2231,7 +2236,7 @@ and `global-statement` Re-Enabled.*
   - The CLI function `compile` is now `compile_manifold`; the command is still
     named `compile`.
 
-### v16.9.28 - No Swallowed Exceptions, Exception-Policy Lint Checks Re-Enabled
+### [v16.9.28]
 
 - **Every Exception Handler Catches Specific Types (review: ROBOTS.md
   compliance, "Swallowed exceptions")**:
@@ -2260,7 +2265,7 @@ and `global-statement` Re-Enabled.*
 - **`POLICY.md`**: now restates the ROBOTS.md zero-suppression rules. It no
   longer allows `# type: ignore[code]` or documented `except: pass`.
 
-### v16.9.27 - LLM Validate Stays Inside the Dataset Root
+### [v16.9.27]
 
 *Full release title: LLM Validate Stays Inside the Dataset Root, OpenAPI
 Contract Regenerated.*
@@ -2286,7 +2291,7 @@ Contract Regenerated.*
     or misses a served operation. It skips with a reason when the app cannot be
     imported.
 
-### v16.9.26 - Modernize Honours Scope and Dry Run, Reduce Works Through the API
+### [v16.9.26]
 
 - **Modernize Run Honours `dataset`, `dry_run`, `force` (review D-05)**:
   - `ModernizeRunRequest` now accepts the GUI's `dataset`, `dry_run` and `force`
@@ -2321,7 +2326,7 @@ Contract Regenerated.*
   no `input()`, and CLI reachability. 6 reduce-tool tests need pandas, torch and
   webdataset.
 
-### v16.9.25 - LLM Compile Jobs Start, CLI Waits Are Bounded, Validate Reports
+### [v16.9.25]
 
 - **Async LLM Compile Jobs Start (review D-04)**:
   - `POST /api/llm/compile` is now `async`, so `async_mode: true` passes the
@@ -2352,7 +2357,7 @@ Contract Regenerated.*
   `JobManager` with a stub command, sync route errors, polling outcomes, CLI
   exit codes, validate report).
 
-### v16.9.24 - Custom-Compile Preset, Purge and Registry Safety
+### [v16.9.24]
 
 - **Default Preset from `presets.yaml` (review D-02)**:
   - `presets.yaml` now defines `default_preset: "quality-vision"`;
@@ -2389,7 +2394,7 @@ Contract Regenerated.*
   comments kept, duplicate key (409), invalid entry (422), failed write (no
   job), purge ordering, and a failed compile ending as a `failed` job.
 
-### v16.9.23 - Browser Origin Guard & Closed CORS Allow-List
+### [v16.9.23]
 
 - **Origin Guard Middleware (`api.security`)**:
   - New `origin_guard_middleware` refuses (HTTP 403) any request whose `Origin`
@@ -2416,7 +2421,7 @@ Contract Regenerated.*
   origins, write header rules, CORS preflight, WebSocket handshakes, the real
   app wiring and the token check behind the guard.
 
-### v16.9.22 - JSONL Manifold Scanning & Canonical Provenance Counting
+### [v16.9.22]
 
 - **Subdirectory JSONL Scanning & Container Detection (\pi.routes.gui\)**:
   - Fixed compiled status detection for language model datasets by recursively
@@ -2430,7 +2435,7 @@ Contract Regenerated.*
     defined in unified_data.yaml, replacing uniform mock divisions with
     authentic sample counts.
 
-### v16.9.21 - Generic LLM Dataset Compiler & Knowledge Ingestion
+### [v16.9.21]
 
 *Full release title: Generic LLM Dataset Compiler & Multi-Source Knowledge
 Ingestion Engine.*
