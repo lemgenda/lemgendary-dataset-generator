@@ -7,6 +7,7 @@ and tools.llm_helper.registry.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
@@ -101,14 +102,19 @@ def _chatml_item(
     doc: KnowledgeDocument,
 ) -> dict[str, Any]:
     """Formats a 3-turn ChatML record compatible with lemdata compilers."""
+    user_clean = user_text.strip()
+    digest = hashlib.sha256(
+        f"{doc.doc_id}:{category}:{user_clean}".encode()
+    ).hexdigest()[:16]
     return {
+        "id": f"cdoc_{category}_{digest}",
         "category": category,
         "source_doc_id": doc.doc_id,
         "source_hash": doc.content_hash,
         "canonical_url": doc.canonical_url,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_text.strip()},
+            {"role": "user", "content": user_clean},
             {"role": "assistant", "content": assistant_text.strip()},
         ],
     }
@@ -301,13 +307,18 @@ def _dpo_item(
     doc: KnowledgeDocument,
 ) -> dict[str, Any]:
     """Formats a DPO preference record with ChatML message lists."""
+    prompt_clean = prompt_text.strip()
+    digest = hashlib.sha256(
+        f"{doc.doc_id}:{category}:{prompt_clean}".encode()
+    ).hexdigest()[:16]
     return {
+        "id": f"cdoc_dpo_{category}_{digest}",
         "category": category,
         "source_doc_id": doc.doc_id,
         "source_hash": doc.content_hash,
         "prompt": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": prompt_text.strip()},
+            {"role": "user", "content": prompt_clean},
         ],
         "chosen": [
             {"role": "assistant", "content": chosen_text.strip()},

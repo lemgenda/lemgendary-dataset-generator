@@ -98,6 +98,21 @@ present file and fails on a stale one.
     normalization and `pip check` compliance.
   - **Status**: `ACTIVE`
 
+#### Pathologies & Remediations
+
+- **[FIX] Add Deterministic Record IDs in Canonical Docs Synthesizer**
+  (`tools/llm_helper/canonical_docs_adapter.py`)
+  - **Symptom / Recognition**: `BaseLLMCompiler` failed `ai_helper_lemgend`
+    validation with `Missing required record id` and
+    `Duplicate record ID found: ""` across synthesized canonical-doc records.
+  - **Root Cause**: `_chatml_item()` and `_dpo_item()` emitted records without
+    an `"id"` field.
+  - **Remediation**: Generate deterministic SHA-256 `"id"` values
+    (`cdoc_<category>_<hash16>` / `cdoc_dpo_<category>_<hash16>`) from
+    `doc.doc_id`, `category`, and prompt text.
+  - **Verification**: `python -m py_compile` and
+    `pytest tests -k "canonical_docs or llm_compiler or base_compiler" -q`.
+
 ### [v16.9.130] - 2026-12-04
 
 #### Features & Architecture
