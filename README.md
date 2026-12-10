@@ -83,6 +83,21 @@ present file and fails on a stale one.
 <!-- markdownlint-disable MD024 -->
 ## Changelog
 
+### [v16.9.131] - 2026-12-10
+
+#### Features & Architecture
+
+- **[FEAT] Manifests: Dependency Audit & Direct Pin Alignment**
+  (`requirements.txt`)
+  - **Mechanism**: Removed unused `types-setuptools` and stray `docutils` /
+    `PySocks`, added undeclared direct imports (`rich==15.0.0`,
+    `jsonschema==4.26.0`, `types-jsonschema==4.26.0.20261006`), upgraded
+    `pylint==4.2.0`, and populated `pyproject.toml` runtime dependencies.
+  - **Control Planes**: CLI `lem-env sync`
+  - **Invariants & Config**: Preserved `opencv-contrib-python` provider
+    normalization and `pip check` compliance.
+  - **Status**: `ACTIVE`
+
 ### [v16.9.130] - 2026-12-04
 
 #### Features & Architecture

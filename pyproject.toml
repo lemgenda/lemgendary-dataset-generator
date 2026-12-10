@@ -4,10 +4,37 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lemgendary-datasets"
-version = "16.9.126"
+version = "16.9.131"
 description = "High-performance datasets and curation pipelines for vision, multimodal, and financial data"
 readme = "README.md"
 requires-python = ">=3.14,<3.15"
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "transformers>=5.0.0",
+    "pillow>=9.5.0",
+    "numpy>=1.24.0",
+    "pydantic>=2.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.22.0",
+    "websockets>=11.0",
+    "scikit-learn>=1.5.0",
+    "webdataset>=0.2.0",
+    "safetensors>=0.4.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.65.0",
+    "huggingface-hub>=1.0.0",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "opencv-contrib-python>=4.8.0",
+    "pandas>=2.0.0",
+    "pyarrow>=14.0.0",
+    "requests>=2.31.0",
+    "scipy>=1.10.0",
+    "litdata>=0.2.0",
+    "zstandard>=0.21.0",
+    "jsonschema>=4.20.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["."]
