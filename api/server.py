@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import sys
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
@@ -155,10 +156,24 @@ def run_server(host: str | None = None, port: int | None = None, reload: bool = 
 
     ``host`` and ``port`` default to the ``dataset-compiler`` entry of ecosystem.json.
     """
+    bind_host = host or ecosystem.bind_host()
+    bind_port = port or ecosystem.service_port(ecosystem.DATASETS_SERVICE)
+    if sys.platform == "win32" and not reload:
+        # Use SelectorEventLoop via loop_factory (Python 3.14+) to avoid Windows IOCP
+        # ProactorEventLoop WinError 64 / 10054 accept crashes on aborted probes.
+        config = uvicorn.Config(
+            "api.server:app",
+            host=bind_host,
+            port=bind_port,
+            log_level="info",
+        )
+        server = uvicorn.Server(config)
+        asyncio.run(server.serve(), loop_factory=asyncio.SelectorEventLoop)
+        return
     uvicorn.run(
         "api.server:app",
-        host=host or ecosystem.bind_host(),
-        port=port or ecosystem.service_port(ecosystem.DATASETS_SERVICE),
+        host=bind_host,
+        port=bind_port,
         reload=reload,
         log_level="info",
     )

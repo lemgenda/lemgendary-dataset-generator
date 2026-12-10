@@ -398,7 +398,7 @@ def build_dataset_stats_response(
             folder_index = _load_folder_index()
             compiled_stats = []
             if entries:
-                with ThreadPoolExecutor(max_workers=min(4, len(entries))) as executor:
+                with ThreadPoolExecutor(max_workers=min(2, len(entries))) as executor:
                     compiled_stats = list(
                         executor.map(lambda e: _build_detail(e, folder_index), entries)
                     )

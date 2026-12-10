@@ -100,6 +100,22 @@ present file and fails on a stale one.
 
 #### Pathologies & Remediations
 
+- **[PATHOLOGY-NEW] Sidecar Startup/Tab Crash from Multi-GB `index.json` Scan**
+  (`api/manifold_scan.py`, `api/dataset_stats.py`, `api/server.py`)
+  - **Symptom / Recognition**: Dataset Compiler sidecar (port `8150`) stalled
+    for ~52 s on startup and Dataset Compiler tab open, causing `/api/health`
+    timeouts, duplicate process spawns (`WinError 10048`), and Windows IOCP
+    `WinError 64` accept crashes.
+  - **Root Cause**: `extract_manifold_provenance_counts()` called `json.load()`
+    on >1.5 GB of `index.json` files across 4 threads, `_scan_loose_dirs()`
+    ran 153k+ `Path.stat()` syscalls via `os.walk()`, and uvicorn ran on
+    Windows `ProactorEventLoop`.
+  - **Remediation**: Stream-tally `index.json` files `> 4 MB` in 1 MB chunks
+    (`O(1)` memory), switched `_scan_loose_dirs()` to `os.scandir()`, capped
+    catalog scan threads to `2`, and configured `asyncio.SelectorEventLoop` via
+    `loop_factory` on `win32`. Cold catalog scan dropped from 52.0 s to 8.57 s.
+  - **Verification**: Cold catalog benchmark (`count=21`, `8.57 s`),
+    `python -m py_compile`, and `ruff check`
 - **[FIX] Add Deterministic Record IDs in Canonical Docs Synthesizer**
   (`tools/llm_helper/canonical_docs_adapter.py`)
   - **Symptom / Recognition**: `BaseLLMCompiler` failed `ai_helper_lemgend`

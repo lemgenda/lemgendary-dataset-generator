@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import threading
 import time
 from collections import Counter
@@ -216,29 +217,36 @@ def _count_image_splits(tally: _ScanTally, manifold_path: Path) -> None:
         logger.debug("Failed scanning images directory %s: %s", images_dir, exc)
 
 
-def _tally_loose_file(tally: _ScanTally, root_d: str, fname: str) -> None:
-    ext = _ext(fname)
+def _tally_loose_entry(tally: _ScanTally, entry: os.DirEntry[str]) -> None:
+    ext = _ext(entry.name)
     if ext in _LOOSE_SKIP_EXTS:
         return
     tally.format_counts[_LOOSE_FORMATS.get(ext, "other")] += 1
     tally.file_count += 1
     try:
-        tally.total_size += (Path(root_d) / fname).stat().st_size
+        tally.total_size += entry.stat(follow_symlinks=False).st_size
     except OSError as stat_exc:
-        logger.debug("Could not stat file %s in %s: %s", fname, root_d, stat_exc)
+        logger.debug("Could not stat file %s: %s", entry.path, stat_exc)
 
 
 def _scan_loose_dirs(tally: _ScanTally, manifold_path: Path) -> None:
-    """Scan loose image directories (images, targets, masks, labels)."""
-    for directory in (manifold_path / name for name in _LOOSE_DIRS):
-        if not directory.exists():
-            continue
+    """Scan loose image directories using os.scandir (zero extra stat syscalls on Windows)."""
+    stack = [
+        manifold_path / name
+        for name in _LOOSE_DIRS
+        if (manifold_path / name).is_dir()
+    ]
+    while stack:
+        current = stack.pop()
         try:
-            for root_d, _, files in os.walk(directory):
-                for fname in files:
-                    _tally_loose_file(tally, root_d, fname)
+            with os.scandir(current) as entries:
+                for entry in entries:
+                    if entry.is_dir(follow_symlinks=False):
+                        stack.append(Path(entry.path))
+                    elif entry.is_file(follow_symlinks=False):
+                        _tally_loose_entry(tally, entry)
         except OSError as scan_exc:
-            logger.debug("Failed scanning %s: %s", directory, scan_exc)
+            logger.debug("Failed scanning %s: %s", current, scan_exc)
 
 
 def calculate_dataset_file_stats(manifold_path: Path) -> DatasetFileStats:
@@ -359,6 +367,30 @@ def _counts_from_index_data(data: Any) -> dict[str, int]:
 
 _PROVENANCE_CACHE: dict[str, tuple[float, float, dict[str, int]]] = {}
 _PROVENANCE_CACHE_TTL_S = 600.0
+_INDEX_STREAM_THRESHOLD_BYTES = 4 * 1024 * 1024  # 4 MB
+_INDEX_CHUNK_BYTES = 1024 * 1024  # 1 MB
+_INDEX_SOURCE_RE = re.compile(rb'"source"\s*:\s*"([^"\\]*(?:\\.[^"\\]*)*)"')
+
+
+def _stream_index_source_counts(index_file: Path) -> dict[str, int]:
+    """Stream-tally ``"source"`` values from a large index.json with O(1) memory."""
+    counts: Counter[str] = Counter()
+    tail = b""
+    with open(index_file, "rb") as f:
+        while True:
+            chunk = f.read(_INDEX_CHUNK_BYTES)
+            if not chunk:
+                break
+            buf = tail + chunk
+            last_end = 0
+            for match in _INDEX_SOURCE_RE.finditer(buf):
+                raw = match.group(1)
+                if raw:
+                    counts[raw.decode("utf-8", errors="replace")] += 1
+                last_end = match.end()
+            # Keep a small overlap so a match straddling a chunk boundary is not split.
+            tail = buf[max(last_end, len(buf) - 256) :]
+    return dict(counts)
 
 
 def extract_manifold_provenance_counts(manifold_dir: Path) -> dict[str, int]:
@@ -367,7 +399,8 @@ def extract_manifold_provenance_counts(manifold_dir: Path) -> dict[str, int]:
     cache_key = str(manifold_dir.resolve())
     if index_file.is_file():
         try:
-            mtime = index_file.stat().st_mtime
+            stat = index_file.stat()
+            mtime = stat.st_mtime
             cached = _PROVENANCE_CACHE.get(cache_key)
             if (
                 cached
@@ -375,9 +408,12 @@ def extract_manifold_provenance_counts(manifold_dir: Path) -> dict[str, int]:
                 and (time.monotonic() - cached[1] < _PROVENANCE_CACHE_TTL_S)
             ):
                 return cached[2]
-            with open(index_file, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            counts = _counts_from_index_data(data)
+            if stat.st_size > _INDEX_STREAM_THRESHOLD_BYTES:
+                counts = _stream_index_source_counts(index_file)
+            else:
+                with open(index_file, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                counts = _counts_from_index_data(data)
             # Only use index.json counts if they aren't just a single blanket entry
             # naming the manifold itself when JSONL files with real provenance are present.
             is_blanket = len(counts) == 1 and next(iter(counts.keys())) == manifold_dir.name
