@@ -23,7 +23,7 @@ __all__ = ["generate_labels", "normalize_ohlcv", "pip_size_for"]
 _PIP_SIZE_RULES = (
     (("JPY",), 0.01),
     (("XAU",), 0.1),
-    (("US500", "NAS100", "DE40"), 1.0),
+    (("US500", "NAS100", "USTEC", "DE40", "GER40"), 1.0),
     (("USOIL", "XAG"), 0.01),
 )
 _DEFAULT_PIP_SIZE = 0.0001
@@ -58,13 +58,19 @@ def generate_labels(df, pair, horizon=LABEL_HORIZON_BARS, threshold_pips=DIRECTI
     sl_pips = np.zeros(n, dtype=np.float32)
 
     for i, up_move, down_move in _future_moves(df, horizon, pip_size_for(pair)):
-        tp_pips[i] = max(0.0, float(up_move) - spread_pips)
-        sl_pips[i] = max(0.0, float(down_move) + spread_pips)
-
+        up_f = float(up_move)
+        down_f = float(down_move)
         if up_move >= threshold_pips and up_move > down_move:
             directions[i] = 2
+            tp_pips[i] = max(0.0, up_f - spread_pips)
+            sl_pips[i] = max(0.0, down_f + spread_pips)
         elif down_move >= threshold_pips and down_move > up_move:
             directions[i] = 0
+            tp_pips[i] = max(0.0, down_f - spread_pips)
+            sl_pips[i] = max(0.0, up_f + spread_pips)
+        else:
+            tp_pips[i] = max(0.0, max(up_f, down_f) - spread_pips)
+            sl_pips[i] = max(0.0, min(up_f, down_f) + spread_pips)
 
     df = df.copy()
     df['direction'] = directions.tolist()

@@ -83,6 +83,20 @@ present file and fails on a stale one.
 <!-- markdownlint-disable MD024 -->
 ## Changelog
 
+### [v16.9.132] - 2026-12-15
+
+#### Pathologies & Remediations
+
+- **[PATHOLOGY-NEW] Forex SELL TP/SL Polarity Inversion & Tick-Spread Clamping**
+  (`forex/labels.py`, `forex/pipeline_config.py`)
+  - **Root Cause**: `generate_labels()` unconditionally mapped `up_move` to
+    `tp_pips` and `down_move` to `sl_pips` for `SELL (0)` bars, while
+    `PAIR_SPREADS_PIPS` used broker ticks rather than `pip_size` units on
+    `XAUUSD`, `XAGUSD`, `USOIL`, `US500`, `NAS100`, and `DE40`.
+  - **Remediation**: Aligned `generate_labels()` TP/SL polarity with `BUY (2)`
+    vs `SELL (0)` trade direction, added `USTEC`/`GER40` aliases to
+    `_PIP_SIZE_RULES`, and normalized `PAIR_SPREADS_PIPS` to `pip_size` units.
+
 ### [v16.9.131] - 2026-12-10
 
 #### Features & Architecture
