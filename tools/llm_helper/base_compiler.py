@@ -29,7 +29,6 @@ from .canonical_docs_adapter import (
     synthesize_canonical_docs_dpo,
 )
 from .chunker import RecursiveChunker
-from .registry import get_source_adapter, get_synthesizer
 from .curation import (
     CurationStats,
     decontaminate_splits,
@@ -41,6 +40,7 @@ from .knowledge_ingestor import KnowledgeIngestor
 from .knowledge_synthesizer import compile_knowledge_corpus
 from .metadata_compiler import LLMManifoldDescriptor, generate_llm_metadata
 from .quality_validator import QualityValidator
+from .registry import get_source_adapter, get_synthesizer
 
 logger = logging.getLogger("lemdata.llm.compiler")
 
@@ -85,9 +85,7 @@ class BaseLLMCompiler:
         target_dir = self.workspace_root / "LemGendaryDatasets" / folder_name
         records = custom_records or self._generate_records(dataset_key, cfg)
         dpo_records = (
-            []
-            if custom_records is not None
-            else self._generate_dpo_records(dataset_key, cfg)
+            [] if custom_records is not None else self._generate_dpo_records(dataset_key, cfg)
         )
         splits, curation_meta = self._prepare_splits_and_curation(records, cfg)
         self._require_valid([rec for split in splits for rec in split])
@@ -286,7 +284,40 @@ class BaseLLMCompiler:
             if docs:
                 synth_sft = get_synthesizer("canonical_docs_sft") or synthesize_canonical_docs
                 records.extend(synth_sft(docs))
+        records.extend(self._load_distilled_sft_records(dataset_key, llm_pipe))
         return records
+
+    def _load_distilled_sft_records(
+        self, dataset_key: str, llm_pipe: dict[str, Any]
+    ) -> list[dict[str, Any]]:
+        """Load optional distilled SFT JSONL records for any LLM dataset."""
+        raw_paths = llm_pipe.get("distilled_sft_paths")
+        if raw_paths is None:
+            if dataset_key != "ai_helper_lemgend" and not llm_pipe.get("include_distilled_sft"):
+                return []
+            candidates = [self.workspace_root / "lemgendary-ai-helper" / "distilled_sft.jsonl"]
+        elif isinstance(raw_paths, (str, Path)):
+            candidates = [self.workspace_root / Path(raw_paths)]
+        else:
+            candidates = [self.workspace_root / Path(p) for p in raw_paths]
+
+        extra: list[dict[str, Any]] = []
+        for path in candidates:
+            if not path.is_file():
+                continue
+            for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                try:
+                    rec = json.loads(stripped)
+                except ValueError:
+                    continue
+                if isinstance(rec, dict) and ("messages" in rec or "instruction" in rec):
+                    rec.setdefault("id", f"distilled_{dataset_key}_{len(extra)}")
+                    rec.setdefault("category", "distilled_sft")
+                    extra.append(rec)
+        return extra
 
     def _require_valid(self, records: list[dict[str, Any]]) -> None:
         """Raise ValueError when the corpus has any ERROR-severity issue."""
@@ -355,9 +386,7 @@ def _partition_records(
         rng.shuffle(shuffled)
         val_count = max(1, int(len(shuffled) * val_split)) if len(shuffled) > 1 else 0
         test_count = (
-            max(1, int(len(shuffled) * test_split))
-            if (len(shuffled) > 2 and test_split > 0)
-            else 0
+            max(1, int(len(shuffled) * test_split)) if (len(shuffled) > 2 and test_split > 0) else 0
         )
         val_recs.extend(shuffled[:val_count])
         test_recs.extend(shuffled[val_count : val_count + test_count])
@@ -401,9 +430,7 @@ def _write_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in records)
 
 
-def _manifest_meta(
-    cfg: dict[str, Any], dataset_key: str, existing_dir: Path
-) -> dict[str, Any]:
+def _manifest_meta(cfg: dict[str, Any], dataset_key: str, existing_dir: Path) -> dict[str, Any]:
     """Build Kaggle/README metadata passed into ``generate_llm_metadata``."""
     return {
         "title": cfg.get("title") or cfg.get("modernized_folder") or dataset_key,

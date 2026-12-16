@@ -83,6 +83,18 @@ present file and fails on a stale one.
 <!-- markdownlint-disable MD024 -->
 ## Changelog
 
+### [v16.9.133] - 2026-12-16
+
+- **[FEAT] Generic Distilled SFT Ingestion in BaseLLMCompiler**
+  (`tools/llm_helper/base_compiler.py`)
+  - Added `_load_distilled_sft_records()` to
+    `BaseLLMCompiler._generate_records()` so any LLM dataset in
+    `unified_data.yaml` can ingest distilled ChatML JSONL files via
+    `llm_pipeline.include_distilled_sft: true` (and `ai_helper_lemgend`
+    automatically ingests `lemgendary-ai-helper/distilled_sft.jsonl`),
+    assigning deterministic `id` and `category` defaults before curation and
+    decontamination.
+
 ### [v16.9.132] - 2026-12-15
 
 #### Pathologies & Remediations
