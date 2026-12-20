@@ -83,6 +83,15 @@ present file and fails on a stale one.
 <!-- markdownlint-disable MD024 -->
 ## Changelog
 
+### [v16.9.134] - 2026-12-20
+
+- **[FEAT] StarEaterRetro BC Trajectory Compiler**
+  (`tools/compile_shooter_trajectories.py`)
+  - Added `compile_trajectories()` and CLI entry point to validate raw
+    `StarEaterBcRecorder` `.jsonl` transitions (`ego[16]`, `entities[32, 8]`,
+    `entity_mask[32]`, `action`), reject malformed frames, and emit verified
+    `train.jsonl`, `val.jsonl`, and `manifest.json` splits.
+
 ### [v16.9.133] - 2026-12-16
 
 - **[FEAT] Generic Distilled SFT Ingestion in BaseLLMCompiler**
