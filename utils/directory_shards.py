@@ -10,11 +10,21 @@ from __future__ import annotations
 
 import json
 import tarfile
+import time
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
 
 MARKER_FILENAME = "directory_shards_manifest.json"
 DEFAULT_MAX_SHARD_BYTES = 1024 * 1024 * 1024  # 1 GiB per .data shard
+
+
+def _format_bar(current: int, total: int, width: int = 24) -> str:
+    """Format a pure-ASCII progress bar for GUI and CLI logs."""
+    safe_total = max(1, total)
+    ratio = min(1.0, max(0.0, current / safe_total))
+    filled = round(ratio * width)
+    return f"[{'#' * filled}{'-' * (width - filled)}] {ratio * 100.0:5.1f}% ({current}/{total})"
 
 
 def is_directory_shard_bundle(directory: Path) -> bool:
@@ -29,6 +39,45 @@ def is_directory_shard_bundle(directory: Path) -> bool:
         return False
 
 
+def _write_shards(
+    source_dir: Path,
+    output_dir: Path,
+    files: list[Path],
+    max_shard_bytes: int,
+) -> list[str]:
+    """Stream ``files`` into numbered ``shard_XXXX.data`` tar files with progress logs."""
+    total_files = len(files)
+    last_log = time.monotonic()
+    shard_names: list[str] = []
+    current_bytes = 0
+    tar: tarfile.TarFile | None = None
+
+    with ExitStack() as stack:
+        for idx, file_path in enumerate(files, start=1):
+            fsize = file_path.stat().st_size
+            if tar is None or (current_bytes > 0 and current_bytes + fsize > max_shard_bytes):
+                if tar is not None:
+                    tar.close()
+                shard_name = f"shard_{len(shard_names):04d}.data"
+                shard_names.append(shard_name)
+                current_bytes = 0
+                tar = stack.enter_context(tarfile.open(output_dir / shard_name, mode="w"))
+            tar.add(
+                file_path,
+                arcname=file_path.relative_to(source_dir).as_posix(),
+                recursive=False,
+            )
+            current_bytes += fsize
+            now = time.monotonic()
+            if idx == total_files or now - last_log >= 1.0:
+                print(
+                    f"[SHARDING] {_format_bar(idx, total_files)} | {shard_names[-1]}",
+                    flush=True,
+                )
+                last_log = now
+    return shard_names
+
+
 def pack_directory_shards(
     source_dir: Path,
     output_dir: Path,
@@ -40,32 +89,18 @@ def pack_directory_shards(
     output_dir.mkdir(parents=True, exist_ok=True)
 
     files = sorted(p for p in source_dir.rglob("*") if p.is_file())
-    shard_names: list[str] = []
-    shard_idx = 0
-    current_bytes = 0
-    tar: tarfile.TarFile | None = None
-
-    def _open_next() -> tarfile.TarFile:
-        nonlocal shard_idx, current_bytes
-        name = f"shard_{shard_idx:04d}.data"
-        shard_idx += 1
-        current_bytes = 0
-        shard_names.append(name)
-        return tarfile.open(output_dir / name, mode="w")
-
-    try:
-        for file_path in files:
-            fsize = file_path.stat().st_size
-            if tar is None or (current_bytes > 0 and current_bytes + fsize > max_shard_bytes):
-                if tar is not None:
-                    tar.close()
-                tar = _open_next()
-            arcname = file_path.relative_to(source_dir).as_posix()
-            tar.add(file_path, arcname=arcname, recursive=False)
-            current_bytes += fsize
-    finally:
-        if tar is not None:
-            tar.close()
+    print(
+        f"[SHARDING] Creating .data shards from {source_dir.name} ({len(files)} files)...",
+        flush=True,
+    )
+    t_start = time.monotonic()
+    shard_names = _write_shards(source_dir, output_dir, files, max_shard_bytes)
+    elapsed = time.monotonic() - t_start
+    print(
+        f"[SHARDING] Created {len(shard_names)} .data shard(s) ({len(files)} files) "
+        f"in {elapsed:.1f}s.",
+        flush=True,
+    )
 
     manifest: dict[str, Any] = {
         "directory_shards": True,
@@ -111,19 +146,38 @@ def unpack_directory_shards(
         raise FileNotFoundError(f"Missing {MARKER_FILENAME} in {bundle_dir}")
     manifest = json.loads(marker.read_text(encoding="utf-8"))
     shard_names: list[str] = list(manifest.get("shards") or [])
+    expected_files = int(manifest.get("file_count") or 0)
     target_dir.mkdir(parents=True, exist_ok=True)
+    print(
+        f"[EXTRACTING] Extracting {len(shard_names)} .data shard(s) "
+        f"({expected_files} files) into {target_dir.name}...",
+        flush=True,
+    )
+    t_start = time.monotonic()
 
     total_files = 0
-    for name in shard_names:
+    for idx, name in enumerate(shard_names, start=1):
         shard_path = bundle_dir / name
         if not shard_path.is_file():
             raise FileNotFoundError(f"Missing declared shard: {shard_path}")
         total_files += _safe_extract_tar(shard_path, target_dir)
         if remove_shards:
             shard_path.unlink()
+        progress_bar = _format_bar(
+            total_files if expected_files else idx,
+            expected_files if expected_files else len(shard_names),
+        )
+        print(f"[EXTRACTING] {progress_bar} | {name}", flush=True)
 
     if remove_shards and marker.is_file():
         marker.unlink()
+
+    elapsed = time.monotonic() - t_start
+    print(
+        f"[EXTRACTING] Extracted {total_files} files from {len(shard_names)} .data shard(s) "
+        f"in {elapsed:.1f}s.",
+        flush=True,
+    )
 
     return {
         "unpacked_files": total_files,

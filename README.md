@@ -83,6 +83,14 @@ present file and fails on a stale one.
 <!-- markdownlint-disable MD024 -->
 ## Changelog
 
+### [v16.9.137] - 2026-12-22
+
+- **[FEAT] Progress Bar Output for `.data` Directory Shard Pack & Extract**
+  (`utils/directory_shards.py`)
+  - Added `[SHARDING]` and `[EXTRACTING]` status lines with pure-ASCII progress
+    bars (`[####----] XX.X% (N/Total)`) and elapsed timing in
+    `pack_directory_shards()` and `unpack_directory_shards()`.
+
 ### [v16.9.136] - 2026-12-22
 
 - **[FEAT] On-the-Fly Kaggle Upload Packing & Local Download Unpacking**
