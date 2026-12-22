@@ -36,6 +36,7 @@ from core.sync_remote import parse_version_pin, resolve_pinned_version
 from core.sync_transfer import copy_tree_with_progress
 from tools.stream_zip_to_container import stream_zip_to_webdataset
 from utils.archive import smart_extract, verify_archive
+from utils.directory_shards import is_directory_shard_bundle, unpack_directory_shards
 from utils.shard_audit import find_shards
 
 logger = logging.getLogger(__name__)
@@ -556,6 +557,12 @@ def perform_dataset_download(
         )
         return sel_ok
 
-    return _verify_and_report_full_pull(
+    ok = _verify_and_report_full_pull(
         clean_req, resolved_version, effective_pin, start_t, report_out
     )
+    if ok and is_directory_shard_bundle(clean_req.target_dir):
+        print(f"[GET] Unpacking .data directory shards into {clean_req.target_dir}...")
+        unpack_directory_shards(
+            clean_req.target_dir, clean_req.target_dir, remove_shards=True
+        )
+    return ok

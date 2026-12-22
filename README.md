@@ -83,6 +83,25 @@ present file and fails on a stale one.
 <!-- markdownlint-disable MD024 -->
 ## Changelog
 
+### [v16.9.136] - 2026-12-22
+
+- **[FEAT] On-the-Fly Kaggle Upload Packing & Local Download Unpacking**
+  (`core/sync_upload.py`, `core/sync_download.py`)
+  - Wired `_stage_archive()` to automatically pack loose `images/`+`labels/`
+    directory datasets (e.g. `LemGendizedYoloV8n`) into obfuscated `.data`
+    shards on Kaggle upload, and wired `perform_dataset_download()` to
+    automatically unpack `.data` directory shards back into loose folders on
+    local pull.
+
+### [v16.9.135] - 2026-12-22
+
+- **[FEAT] Directory-over-`.data` Shard Packer & Unpacker**
+  (`utils/directory_shards.py`, `tests/test_directory_shards.py`)
+  - Added `pack_directory_shards()` and `unpack_directory_shards()` with
+    path-traversal protection and `directory_shards_manifest.json` so
+    directory-format datasets (e.g. `LemGendizedYoloV8n`) upload to Kaggle as
+    obfuscated `.data` tar shards preserving `images/` and `labels/` trees.
+
 ### [v16.9.134] - 2026-12-20
 
 - **[FEAT] StarEaterRetro BC Trajectory Compiler**

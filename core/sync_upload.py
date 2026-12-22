@@ -42,6 +42,7 @@ from core.sync_tracking import track_kaggle_dataset_status
 from core.sync_transfer import robust_staging_cleanup
 from core.sync_version_notes import build_version_notes
 from utils.archive import create_archive, verify_archive
+from utils.directory_shards import pack_directory_shards
 
 logger = logging.getLogger(__name__)
 
@@ -224,6 +225,15 @@ def _extraction_timeout(zip_size_gb: float, file_count: int) -> int:
     return max(1800, min(14400, 1800 + size_timeout_sec + file_timeout_sec))
 
 
+def _is_loose_yolo_directory(src_path: Path) -> bool:
+    """Return True for loose directory datasets (e.g. YOLO images/ + labels/) without shards/."""
+    return (
+        (src_path / "images").is_dir()
+        and (src_path / "labels").is_dir()
+        and not (src_path / "shards").is_dir()
+    )
+
+
 def _stage_archive(src_path: Path) -> tuple[Path, Path, int, bool]:
     """Build (or reuse) ``.staging_<name>/<name>.zip``; returns (dir, zip, file count, reused)."""
     file_count, newest_src_mtime = _scan_source_tree(src_path)
@@ -232,6 +242,16 @@ def _stage_archive(src_path: Path) -> tuple[Path, Path, int, bool]:
     staging_dir = root_datasets_dir / f".staging_{manifold_name}"
     staging_dir.mkdir(parents=True, exist_ok=True)
     target_zip = staging_dir / f"{manifold_name}.zip"
+    if _is_loose_yolo_directory(src_path):
+        shard_parent = staging_dir / "_dir_shards"
+        shard_root = shard_parent / manifold_name
+        print(f"[SYNC] Packing loose directory '{manifold_name}' into .data shards for Kaggle...")
+        pack_directory_shards(src_path, shard_root)
+        reused = _verify_or_create_staging_zip(
+            shard_root, target_zip, shard_parent, file_count, newest_src_mtime
+        )
+        robust_staging_cleanup(shard_parent)
+        return staging_dir, target_zip, file_count, reused
     reused = _verify_or_create_staging_zip(
         src_path, target_zip, root_datasets_dir, file_count, newest_src_mtime
     )
