@@ -83,6 +83,13 @@ present file and fails on a stale one.
 <!-- markdownlint-disable MD024 -->
 ## Changelog
 
+### [v16.9.138] - 2026-12-23
+
+- **[CHORE] Sync Upgraded Dependency Pins** (`requirements.txt`)
+  - Updated `requirements.txt` from the upgraded virtual environment (45 safe
+    package upgrades including `torch 2.16.0`, `boto3`, `botocore`, `fastapi`,
+    and `astroid`), synced with `lemgendary-env-manager` SSOT.
+
 ### [v16.9.137] - 2026-12-22
 
 - **[FEAT] Progress Bar Output for `.data` Directory Shard Pack & Extract**
